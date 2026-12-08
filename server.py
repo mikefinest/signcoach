@@ -363,7 +363,8 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as e:
             self._send(400, {"error": str(e)})
         except TavusError as e:
-            self._send(502, {"error": str(e)})
+            # 503, not 502: Cloudflare (the share tunnel) swaps a 502 for its own page, hiding this message.
+            self._send(503, {"error": str(e)})
         except Exception as e:  # keep the server alive
             self._send(500, {"error": f"{type(e).__name__}: {e}"})
 
