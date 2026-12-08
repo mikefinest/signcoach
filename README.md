@@ -35,7 +35,7 @@ After editing `lessons.json`, restart the server. The next lesson you start upda
 
 ## Putting it online
 
-See [DEPLOY.md](DEPLOY.md): it runs on Render, and the share link carries a secret key.
+Live at https://mikefinest.github.io/signcoach/ (the page on GitHub Pages; Mike's calls go through this Mac). See [DEPLOY.md](DEPLOY.md), which also covers moving to Render.
 
 ## Settings (`.env`)
 

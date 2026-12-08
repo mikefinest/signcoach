@@ -14,6 +14,7 @@ import json
 import os
 import re
 import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,8 +24,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STATE_FILE = HERE / ".signcoach.json"  # remembers the coach PAL (persona) this server created
 TAVUS = "https://tavusapi.com/v2"
-OPEN_CALLS = {}  # browser id -> its current Tavus conversation (one lesson per browser at a time)
+OPEN_CALLS = {}  # browser id -> (its current Tavus conversation, when it started); one lesson per browser
 OPEN_CALLS_LOCK = threading.Lock()
+STARTS = []      # start times of recent lessons, for the daily cap
+CALL_SECONDS = 900  # max_call_duration below: a lesson older than this has ended on Tavus's side
 
 
 def load_env():
@@ -245,7 +248,7 @@ def end_conversation(conversation_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", conversation_id or ""):
         raise ValueError("Bad conversation id")
     with OPEN_CALLS_LOCK:
-        for client in [c for c, conv in OPEN_CALLS.items() if conv == conversation_id]:
+        for client in [c for c, (conv, _) in OPEN_CALLS.items() if conv == conversation_id]:
             del OPEN_CALLS[client]
     tavus("POST", f"/conversations/{conversation_id}/end")
     return {"ended": conversation_id}
@@ -257,7 +260,17 @@ def start_lesson(lesson_i, sign_i, test_mode=False, client="local"):
     # One lesson per browser: close this browser's previous call (say, after a reload) so repeated
     # starts don't pile up against the concurrent-call limit, without touching anyone else's call.
     with OPEN_CALLS_LOCK:
-        previous = OPEN_CALLS.pop(client, None)
+        previous = (OPEN_CALLS.pop(client, None) or (None,))[0]
+        # Optional caps (set on a shared copy): lessons at once, and lessons per 24 hours.
+        now = time.time()
+        live = sum(1 for _, started in OPEN_CALLS.values() if now - started < CALL_SECONDS + 60)
+        STARTS[:] = [t for t in STARTS if now - t < 86400]
+        max_live, max_day = int(env("SIGNCOACH_MAX_LIVE") or 0), int(env("SIGNCOACH_MAX_PER_DAY") or 0)
+        if max_live and live >= max_live:
+            raise ValueError(f"Mike is busy with {live} other lessons right now. Please try again in a few minutes.")
+        if max_day and len(STARTS) >= max_day:
+            raise ValueError("SignCoach has reached its limit of lessons for today. Please try again tomorrow.")
+        STARTS.append(now)
     if previous:
         try:
             end_conversation(previous)
@@ -270,7 +283,7 @@ def start_lesson(lesson_i, sign_i, test_mode=False, client="local"):
         "conversational_context": lesson_context(lesson_i, sign_i),
         "custom_greeting": lesson_greeting(lesson_i, sign_i),
         "properties": {
-            "max_call_duration": 900,
+            "max_call_duration": CALL_SECONDS,
             "participant_left_timeout": 30,
             "participant_absent_timeout": 120,
         },
@@ -279,13 +292,16 @@ def start_lesson(lesson_i, sign_i, test_mode=False, client="local"):
         body["test_mode"] = True
     try:
         conv = tavus("POST", "/conversations", body)
-    except TavusError as e:
-        if "concurrent" in e.body.lower():
+    except Exception as e:
+        with OPEN_CALLS_LOCK:  # a lesson that never started doesn't count against the daily cap
+            if now in STARTS:
+                STARTS.remove(now)
+        if isinstance(e, TavusError) and "concurrent" in e.body.lower():
             raise ValueError("Your Tavus account is at its limit of simultaneous calls. "
                              "End other open calls, or wait a few minutes, and try again.")
         raise
     with OPEN_CALLS_LOCK:
-        OPEN_CALLS[client] = conv.get("conversation_id")
+        OPEN_CALLS[client] = (conv.get("conversation_id"), time.time())
     return {"conversation_id": conv.get("conversation_id"),
             "conversation_url": conv.get("conversation_url") or conv.get("room_url"),
             "status": conv.get("status")}
@@ -300,6 +316,11 @@ ACCESS_COOKIE = "signcoach_access"
 
 def access_key():
     return env("SIGNCOACH_ACCESS_KEY")
+
+
+def allowed_origin():
+    """A site allowed to call the lesson API from the browser, e.g. https://mikefinest.github.io (GitHub Pages)."""
+    return env("SIGNCOACH_ALLOW_ORIGIN").rstrip("/")
 
 
 def access_token(key):
@@ -326,6 +347,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-cache")
+        origin = self.headers.get("Origin")
+        if origin and allowed_origin() and origin == allowed_origin():
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
         self.end_headers()
@@ -353,6 +378,8 @@ class Handler(BaseHTTPRequestHandler):
         key = access_key()
         if not key:
             return True
+        if allowed_origin() and self.headers.get("Origin") == allowed_origin():
+            return True  # the GitHub Pages copy; SIGNCOACH_MAX_LIVE / _PER_DAY protect the Tavus minutes
         cookies = dict(c.strip().split("=", 1) for c in (self.headers.get("Cookie") or "").split(";") if "=" in c)
         return hmac.compare_digest(cookies.get(ACCESS_COOKIE, ""), access_token(key))
 
@@ -388,6 +415,16 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, {"error": "not found"})
 
     do_HEAD = do_GET
+
+    def do_OPTIONS(self):  # CORS preflight from the GitHub Pages copy
+        if allowed_origin() and self.headers.get("Origin") == allowed_origin():
+            self._send(204, b"", "text/plain", {
+                "Access-Control-Allow-Methods": "POST, OPTIONS",
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Max-Age": "86400",
+            })
+        else:
+            self._send(403, {"error": "not allowed"})
 
     def do_POST(self):
         if not self._has_access():

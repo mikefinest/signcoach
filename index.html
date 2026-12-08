@@ -338,7 +338,7 @@
       <div class="avatar-wrap" id="avatarWrap">
         <span class="ring" aria-hidden="true"></span>
         <!-- Drop your own photo in signcoach/public/mike-avatar.jpg (a square photo looks best). -->
-        <img class="avatar" src="/public/mike-avatar.jpg" alt="Mike" onerror="this.parentNode.classList.add('noimg')">
+        <img class="avatar" src="public/mike-avatar.jpg" alt="Mike" onerror="this.parentNode.classList.add('noimg')">
         <span class="initial" aria-hidden="true">M</span>
         <span class="hi" aria-hidden="true"><span class="wavy">👋</span></span>
       </div>
@@ -387,9 +387,16 @@
 <script>
 const $ = (id) => document.getElementById(id);
 // A sign's demo is a GIPHY id (gif) or a local file (src), with an optional credit for local art.
-const signUrl = (s) => s.src ? '/' + s.src : `https://media.giphy.com/media/${s.gif}/giphy.gif`;
+const signUrl = (s) => s.src ? s.src : `https://media.giphy.com/media/${s.gif}/giphy.gif`;
 const GIPHY_CREDIT = { text: 'Sign with Robert · GIPHY', url: 'https://giphy.com/signwithrobert' };
 const SAVE_KEY = 'signcoach.position';
+
+// Mike's calls are started by server.py, which holds the Tavus key. Served by server.py itself, the API is
+// on the same site. Served as a static page (GitHub Pages), backend.json says where server.py is reachable.
+let API = '';
+const apiReady = location.hostname.endsWith('github.io')
+  ? fetch('backend.json', { cache: 'no-store' }).then((r) => r.json()).then((b) => { API = (b.api || '').replace(/\/$/, ''); }).catch(() => {})
+  : Promise.resolve();
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -579,7 +586,7 @@ function toggleMenu(open) {
 
 async function init() {
   try {
-    LESSONS = (await (await fetch('/lessons.json')).json()).lessons;
+    LESSONS = (await (await fetch('lessons.json')).json()).lessons;
   } catch {
     $('signName').textContent = 'Lessons unavailable';
     $('signTip').textContent = 'Restart the SignCoach server and reload this page.';
@@ -687,13 +694,18 @@ async function startLesson() {
   Sound.play('start');
   try {
     const { li, si } = FLAT[pos];
-    const res = await fetch('/api/lesson', {
+    await apiReady;
+    const res = await fetch(`${API}/api/lesson`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ lesson: li, sign: si, client: CLIENT_ID }),
+    }).catch(() => {
+      throw new Error("Mike isn't available right now. Please try again in a little while.");
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Could not start the lesson.');
+    if (!res.ok) throw new Error(data.error || (res.status >= 500
+      ? "Mike isn't available right now. Please try again in a little while."
+      : 'Could not start the lesson.'));
     conversationId = data.conversation_id;
     startedOn = pos;
 
@@ -737,7 +749,7 @@ async function endLesson() {
   setView('idle');
   $('micBtn').classList.remove('off');
   $('camBtn').classList.remove('off');
-  if (id) fetch(`/api/lesson/${encodeURIComponent(id)}/end`, { method: 'POST' }).catch(() => {});
+  if (id) fetch(`${API}/api/lesson/${encodeURIComponent(id)}/end`, { method: 'POST' }).catch(() => {});
   if (c) { try { await c.leave(); } catch {} c.destroy(); }
 }
 
@@ -760,7 +772,7 @@ $('camBtn').onclick = () => {
 
 // Close the Tavus call if the tab is closed mid-lesson.
 addEventListener('pagehide', () => {
-  if (conversationId) navigator.sendBeacon(`/api/lesson/${encodeURIComponent(conversationId)}/end`);
+  if (conversationId) navigator.sendBeacon(`${API}/api/lesson/${encodeURIComponent(conversationId)}/end`);
 });
 </script>
 </body>
