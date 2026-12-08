@@ -1,0 +1,19 @@
+# Render Blueprint: New > Blueprint in the Render dashboard, then pick this repository.
+# Render asks for the two secret values (sync: false) when you create it.
+services:
+  - type: web
+    name: signcoach
+    runtime: python
+    plan: free                  # sleeps after ~15 min idle; the "starter" plan stays awake
+    buildCommand: python3 --version   # nothing to install: standard library only
+    startCommand: python3 server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_KEY            # your Tavus API key (secret)
+        sync: false
+      - key: SIGNCOACH_ACCESS_KEY   # the secret part of the share link (secret)
+        sync: false
+      - key: REPLICA_ID         # Mike's Tavus replica (face)
+        value: r5a0c7a7c97e
+      - key: SIGNCOACH_PAL_ID   # the SignCoach coach persona to keep in sync
+        value: p76005f23e51

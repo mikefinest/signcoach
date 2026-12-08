@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignCoach</title>
+<script src="https://unpkg.com/@daily-co/daily-js@0.93.0/dist/daily-iframe.js"></script>
+<style>
+  :root {
+    --bg: #f3f5fb;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: #e5e5ea;
+    --soft: #f0f1f4;
+    --accent: #0a72e8;
+    --accent-dark: #0757b3;
+    --accent-tint: #e9f2fd;
+    --danger: #e5484d;
+    --radius: 28px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden] { display: none !important; }
+  .topbar, .stage, .nav { position: relative; z-index: 1; }
+
+  /* ---------- playful backdrop: drifting pastel blobs + floating hands ---------- */
+  .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .6; will-change: transform; animation: drift 28s ease-in-out infinite alternate; }
+  .blob.b1 { width: 540px; height: 540px; background: #bcd8ff; left: -140px; top: -160px; }
+  .blob.b2 { width: 460px; height: 460px; background: #c6f1dc; right: -140px; top: 14%; animation-duration: 33s; animation-delay: -9s; }
+  .blob.b3 { width: 560px; height: 560px; background: #ffd8c4; left: 32%; bottom: -300px; animation-duration: 30s; animation-delay: -16s; }
+  .blob.b4 { width: 400px; height: 400px; background: #e3d7ff; left: 4%; top: 55%; animation-duration: 36s; animation-delay: -4s; }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(70px, 40px) scale(1.08); }
+    100% { transform: translate(-40px, 80px) scale(.95); }
+  }
+  .floaty { position: absolute; bottom: -70px; opacity: 0; animation: floatUp linear infinite; }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-12deg); opacity: 0; }
+    10%, 85% { opacity: .32; }
+    100% { transform: translateY(-118vh) rotate(16deg); opacity: 0; }
+  }
+
+  /* little bursts: confetti on lesson complete, a pop on every Next */
+  .burst { position: fixed; z-index: 50; width: 9px; height: 12px; border-radius: 3px; pointer-events: none; }
+  .toast {
+    position: absolute; left: 50%; top: 18px; z-index: 3;
+    padding: 9px 18px; border-radius: 999px; white-space: nowrap;
+    background: #fff; color: var(--ink); font-size: 16px; font-weight: 700;
+    box-shadow: 0 8px 28px rgba(10,114,232,.22);
+    transform: translate(-50%, -14px) scale(.8); opacity: 0; pointer-events: none;
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+  }
+  .toast.show { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: relative; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; padding: 0 32px;
+    background: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--accent-tint); font-size: 19px;
+  }
+  .wavy { display: inline-block; transform-origin: 70% 80%; animation: wave 3.2s ease-in-out infinite; }
+  @keyframes wave {
+    0%, 55%, 100% { transform: rotate(0); }
+    10% { transform: rotate(16deg); } 20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); } 40% { transform: rotate(-4deg); } 48% { transform: rotate(8deg); }
+  }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    width: 38px; height: 38px; border: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--soft); color: var(--muted);
+    transition: background .15s ease, transform .12s ease;
+  }
+  .icon-btn:hover { background: #e7e8ec; }
+  .icon-btn:active { transform: scale(.92); }
+  .icon-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-btn .waves { transition: opacity .15s ease; }
+  .icon-btn .x { display: none; }
+  .icon-btn[aria-pressed="false"] .waves { display: none; }
+  .icon-btn[aria-pressed="false"] .x { display: inline; }
+  .picker { position: relative; }
+  .lesson-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 12px 7px 14px; border: 0; border-radius: 999px;
+    background: var(--soft); color: var(--muted);
+    font-size: 15px; font-weight: 600; white-space: nowrap;
+    transition: background .15s ease;
+  }
+  .lesson-pill:hover, .lesson-pill[aria-expanded="true"] { background: #e7e8ec; }
+  .menu:not([hidden]) { animation: menuIn .22s cubic-bezier(.34,1.56,.64,1); transform-origin: top right; }
+  @keyframes menuIn { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+  .lesson-pill b { color: var(--ink); }
+  .lesson-pill .ttl { color: var(--ink); }
+  .lesson-pill svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .menu {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    width: 250px; padding: 6px;
+    max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px);
+    overflow-y: auto; overscroll-behavior: contain;
+    background: #fff; border-radius: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 16px 40px rgba(0,0,0,.14);
+  }
+  .menu button {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border: 0; border-radius: 12px;
+    background: none; text-align: left; font-size: 16px; font-weight: 500;
+  }
+  .menu button:hover { background: var(--soft); }
+  .menu .n {
+    width: 26px; height: 26px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    background: var(--soft); color: var(--muted); font-size: 13px; font-weight: 700;
+  }
+  .menu [aria-current="true"] { color: var(--accent); font-weight: 650; }
+  .menu [aria-current="true"] .n { background: var(--accent); color: #fff; }
+
+  /* ---------- split stage ---------- */
+  .stage {
+    flex: 1; min-height: 0;
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    padding: 32px 32px 8px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  }
+  .card {
+    position: relative; min-height: 0;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06);
+    overflow: hidden;
+  }
+
+  /* left: coach */
+  .coach { background: linear-gradient(160deg, #eaf2ff 0%, #f1ecff 55%, #fff0e8 100%); }
+  #coachVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #dfe3ea; }
+  #selfVideo {
+    position: absolute; right: 16px; bottom: 16px;
+    width: 30%; max-width: 200px; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 16px; border: 3px solid #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,.18);
+    transform: scaleX(-1); background: #cfd5df;
+  }
+  .start {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; padding: 32px; text-align: center;
+  }
+  .start { gap: 18px; }
+  .avatar-wrap { position: relative; width: 128px; height: 128px; flex: none; animation: bob 4.5s ease-in-out infinite; }
+  .avatar, .avatar-wrap .initial {
+    position: relative; width: 100%; height: 100%; border-radius: 50%;
+    border: 4px solid #fff; background: #dbe7fb;
+    box-shadow: 0 12px 30px rgba(10,114,232,.2);
+  }
+  .avatar { display: block; object-fit: cover; }
+  .avatar-wrap .initial { display: none; place-items: center; color: var(--accent); font-size: 52px; font-weight: 750; }
+  .avatar-wrap.noimg .avatar { display: none; }
+  .avatar-wrap.noimg .initial { display: grid; }
+  .avatar-wrap .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(10,114,232,.35); animation: ring 2.8s ease-out infinite; }
+  .avatar-wrap .hi {
+    position: absolute; right: -8px; bottom: 2px;
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 22px;
+    background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
+  .meet { margin: 0; max-width: 340px; font-size: 25px; line-height: 1.2; font-weight: 750; letter-spacing: -0.02em; text-wrap: balance; }
+  .start p { margin: 0; color: var(--muted); font-size: 15px; max-width: 300px; }
+  .start .err { color: var(--danger); }
+  .joining {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; align-items: center; gap: 10px; white-space: nowrap;
+    padding: 12px 18px; border-radius: 999px;
+    background: rgba(255,255,255,.92); color: var(--muted); font-size: 15px; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  }
+  .spinner {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2.5px solid var(--line); border-top-color: var(--accent);
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .controls { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 10px; }
+  .round {
+    width: 46px; height: 46px; border-radius: 50%; border: 0;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.92); color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,.14);
+    transition: transform .12s ease, background .15s ease;
+  }
+  .round:hover { transform: scale(1.06); }
+  .round svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .round .slash { display: none; }
+  .round.off { background: #fff0f0; color: var(--danger); }
+  .round.off .slash { display: inline; }
+  .round.end { background: var(--danger); color: #fff; }
+  .round.end svg { fill: currentColor; stroke: none; }
+
+  /* right: sign */
+  .sign { display: flex; flex-direction: column; justify-content: center; padding: 28px 32px; }
+  .sign-body { display: flex; flex-direction: column; align-items: center; gap: 18px; transition: opacity .18s ease, transform .18s ease; }
+  .sign-body.swap { opacity: 0; transform: translateY(6px) scale(.98); }
+  .sign-body.swap.fwd { transform: translateX(-22px) scale(.98); }
+  .sign-body.swap.back { transform: translateX(22px) scale(.98); }
+  .sign-body.enter { animation: cardIn .45s cubic-bezier(.34,1.56,.64,1); }
+  .sign-body.enter h1 { animation: namePop .5s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+  @keyframes namePop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+  .dots { display: flex; gap: 6px; }
+  .dots span { width: 7px; height: 7px; border-radius: 50%; background: #d2d2d7; transition: all .2s ease; }
+  .dots span.done { background: #9cc3f5; }
+  .dots span.on { width: 20px; border-radius: 4px; background: var(--accent); animation: dotPop .4s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes dotPop { 0% { transform: scaleY(.4); } 60% { transform: scaleY(1.5); } 100% { transform: scaleY(1); } }
+  .sign h1 { margin: 0; text-align: center; font-size: 44px; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; }
+  .demo {
+    position: relative; width: 100%; aspect-ratio: 480 / 267;
+    border-radius: 20px; background: var(--soft); overflow: hidden;
+  }
+  .demo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .demo .veil {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    padding: 24px; text-align: center; color: var(--muted); font-size: 15px;
+    background: var(--soft); opacity: 0; pointer-events: none; transition: opacity .15s ease;
+  }
+  .demo.loading .veil, .demo.failed .veil { opacity: 1; }
+  .demo.failed .spinner, .demo.loading .veil-msg { display: none; }
+  .demo:not(.failed) .veil-msg { display: none; }
+  .credit {
+    position: absolute; left: 10px; top: 10px;
+    padding: 3px 8px; border-radius: 999px;
+    background: rgba(0,0,0,.35); color: rgba(255,255,255,.9);
+    font-size: 11px; font-weight: 600; text-decoration: none;
+  }
+  .demo.loading .credit, .demo.failed .credit { display: none; }
+  .demo.art .credit { left: 6px; top: 6px; background: rgba(255,255,255,.85); color: var(--muted); font-weight: 500; }
+  .tip { margin: 0; max-width: 460px; text-align: center; color: var(--muted); font-size: 17px; }
+
+  /* ---------- bottom nav ---------- */
+  .nav { display: flex; justify-content: center; gap: 16px; padding: 24px 32px 32px; }
+  .btn {
+    min-width: 190px; padding: 15px 28px; border-radius: 16px;
+    font-size: 17px; font-weight: 700; letter-spacing: -0.005em;
+    border: 2px solid transparent;
+    transition: transform .08s ease, box-shadow .08s ease, opacity .15s ease;
+  }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-dark); }
+  .btn.secondary { background: #fff; color: var(--ink); border-color: var(--line); box-shadow: 0 4px 0 var(--line); }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-dark); }
+  .btn.secondary:active:not(:disabled) { box-shadow: 0 1px 0 var(--line); }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn:focus-visible, .round:focus-visible, .icon-btn:focus-visible, .lesson-pill:focus-visible, .menu button:focus-visible { outline: 3px solid rgba(10,114,232,.35); outline-offset: 3px; }
+
+  /* ---------- narrow screens ---------- */
+  @media (max-width: 860px) {
+    html, body { height: auto; }
+    body { min-height: 100%; }
+    .topbar { padding: 0 16px; height: 60px; }
+    .lesson-pill .sep, .lesson-pill .ttl { display: none; }
+    .brand { font-size: 18px; gap: 8px; }
+    .top-right { gap: 8px; }
+    .icon-btn { width: 34px; height: 34px; }
+    .stage { flex: none; grid-template-columns: 1fr; padding: 16px 16px 4px; gap: 16px; }
+    .coach { aspect-ratio: 4 / 3; }
+    .coach.idle { aspect-ratio: auto; }
+    .coach.idle .start { position: relative; inset: auto; padding: 26px 18px; gap: 14px; }
+    .avatar-wrap { width: 96px; height: 96px; }
+    .avatar-wrap .hi { width: 34px; height: 34px; font-size: 18px; }
+    .meet { font-size: 21px; }
+    .sign { padding: 22px 16px 20px; }
+    .sign h1 { font-size: 34px; }
+    .nav { position: sticky; bottom: 0; padding: 14px 16px 20px; gap: 12px; background: linear-gradient(rgba(243,245,251,0), rgba(243,245,251,.94) 35%); }
+    .btn { min-width: 0; flex: 1; padding: 14px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .wavy, .avatar-wrap, .avatar-wrap .ring, .sign-body.enter, .sign-body.enter h1, .dots span.on, .menu:not([hidden]) { animation: none !important; }
+    .floaty { display: none; }
+  }
+  @media (max-height: 620px) and (min-width: 861px) {
+    body { height: auto; min-height: 100%; }
+    .stage { min-height: 500px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+</div>
+
+<header class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true"><span class="wavy">👋</span></span>SignCoach</div>
+  <div class="top-right">
+  <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sound effects" title="Sound effects">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+  <div class="picker">
+    <button class="lesson-pill" id="lessonBtn" aria-haspopup="true" aria-expanded="false" aria-controls="lessonMenu">
+      <span>Lesson <b id="lessonNum">1</b> of <span id="lessonCount">1</span></span>
+      <span class="sep">·</span><span class="ttl" id="lessonTitle"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="menu" id="lessonMenu" role="menu" hidden></div>
+  </div>
+  </div>
+</header>
+
+<main class="stage">
+  <!-- Left: live Tavus coach -->
+  <section class="card coach idle" id="coachCard" aria-label="Your coach">
+    <video id="coachVideo" autoplay playsinline hidden></video>
+    <audio id="coachAudio" autoplay></audio>
+    <video id="selfVideo" autoplay playsinline muted hidden></video>
+
+    <div class="start" id="startPanel">
+      <div class="avatar-wrap" id="avatarWrap">
+        <span class="ring" aria-hidden="true"></span>
+        <!-- Drop your own photo in signcoach/public/mike-avatar.jpg (a square photo looks best). -->
+        <img class="avatar" src="/public/mike-avatar.jpg" alt="Mike" onerror="this.parentNode.classList.add('noimg')">
+        <span class="initial" aria-hidden="true">M</span>
+        <span class="hi" aria-hidden="true"><span class="wavy">👋</span></span>
+      </div>
+      <h2 class="meet">Meet Mike, your live ASL coach</h2>
+      <button class="btn primary" id="startBtn">Start lesson</button>
+      <p>Mike will watch your signing through your camera.</p>
+      <p class="err" id="error" role="alert" hidden></p>
+    </div>
+
+    <div class="joining" id="joining" hidden><span class="spinner"></span>Mike is joining…</div>
+
+    <div class="controls" id="controls" hidden>
+      <button class="round" id="micBtn" aria-label="Mute microphone" title="Microphone">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg>
+      </button>
+      <button class="round" id="camBtn" aria-label="Turn camera off" title="Camera">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/><path class="slash" d="M3 3l18 18"/></svg>
+      </button>
+      <button class="round end" id="endBtn" aria-label="End lesson" title="End lesson">
+        <svg viewBox="0 0 24 24"><path d="M2.6 14.2c5.2-4.6 13.6-4.6 18.8 0 .6.5.7 1.4.2 2l-1.4 1.6c-.4.5-1.2.6-1.8.3l-2.6-1.4c-.5-.3-.8-.8-.7-1.4l.2-1.6c-2-.7-4.6-.7-6.6 0l.2 1.6c.1.6-.2 1.1-.7 1.4l-2.6 1.4c-.6.3-1.4.2-1.8-.3L2.4 16.2c-.5-.6-.4-1.5.2-2z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Right: current sign -->
+  <section class="card sign" aria-label="Current sign">
+    <div class="toast" id="toast" role="status"></div>
+    <div class="sign-body" id="signBody">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <h1 id="signName" aria-live="polite">&nbsp;</h1>
+      <div class="demo loading" id="demo">
+        <img id="gif" alt="">
+        <a class="credit" id="credit" href="https://giphy.com/signwithrobert" target="_blank" rel="noopener">Sign with Robert · GIPHY</a>
+        <div class="veil"><span class="spinner"></span><span class="veil-msg">Couldn't load this GIF. Check your internet connection.</span></div>
+      </div>
+      <p class="tip" id="signTip">&nbsp;</p>
+    </div>
+  </section>
+</main>
+
+<footer class="nav">
+  <button class="btn secondary" id="prevBtn">Previous Sign</button>
+  <button class="btn primary" id="nextBtn">Next Sign</button>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+// A sign's demo is a GIPHY id (gif) or a local file (src), with an optional credit for local art.
+const signUrl = (s) => s.src ? '/' + s.src : `https://media.giphy.com/media/${s.gif}/giphy.gif`;
+const GIPHY_CREDIT = { text: 'Sign with Robert · GIPHY', url: 'https://giphy.com/signwithrobert' };
+const SAVE_KEY = 'signcoach.position';
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------------------------------------------------------------- sounds ---
+// Tiny synthesized blips (Web Audio), so there are no sound files to load.
+const Sound = (() => {
+  const KEY = 'signcoach.sound';
+  let ctx = null;
+  let on = true;
+  try { on = localStorage.getItem(KEY) !== 'off'; } catch {}
+  function audio() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, at, dur, { type = 'triangle', vol = 0.16, slide = 0 } = {}) {
+    const a = audio(), t = a.currentTime + at;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
+    // Quieter during a live call, so the blips never talk over Mike.
+    const level = vol * (call ? 0.4 : 1);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.03);
+  }
+  const notes = {
+    next:  () => { tone(660, 0, 0.09); tone(990, 0.07, 0.15); },
+    prev:  () => { tone(880, 0, 0.09); tone(587, 0.07, 0.15); },
+    pick:  () => { tone(523, 0, 0.08, { type: 'sine' }); tone(784, 0.06, 0.16, { type: 'sine' }); },
+    open:  () => tone(620, 0, 0.07, { type: 'sine', vol: 0.1, slide: 1.4 }),
+    win:   () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.24)); tone(1568, 0.4, 0.35, { type: 'sine', vol: 0.08 }); },
+    start: () => { tone(587, 0, 0.12, { type: 'sine' }); tone(880, 0.1, 0.22, { type: 'sine' }); },
+    join:  () => { tone(784, 0, 0.18, { type: 'sine' }); tone(1175, 0.13, 0.34, { type: 'sine' }); },
+    end:   () => { tone(659, 0, 0.1, { type: 'sine' }); tone(440, 0.09, 0.2, { type: 'sine' }); },
+  };
+  return {
+    play(name) { if (on && notes[name]) try { notes[name](); } catch {} },
+    get on() { return on; },
+    toggle() {
+      on = !on;
+      try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch {}
+      if (on) notes.pick();
+      return on;
+    },
+  };
+})();
+
+function syncSoundBtn() {
+  $('soundBtn').setAttribute('aria-pressed', Sound.on);
+  $('soundBtn').title = Sound.on ? 'Sound effects on' : 'Sound effects off';
+}
+$('soundBtn').onclick = () => { Sound.toggle(); syncSoundBtn(); };
+syncSoundBtn();
+
+// ------------------------------------------------------------- delight ---
+// Hands drifting up behind the cards.
+['👋', '🤟', '✌️', '👍', '👌', '🙌', '✋', '💙', '⭐', '🤙'].forEach((e, i) => {
+  const f = document.createElement('span');
+  f.className = 'floaty';
+  f.textContent = e;
+  const dur = 26 + Math.random() * 16;
+  f.style.cssText = `left:${4 + i * 9.6 + Math.random() * 4}%; font-size:${22 + Math.random() * 16}px;` +
+                    `animation-duration:${dur}s; animation-delay:${-Math.random() * dur}s`;
+  $('backdrop').appendChild(f);
+});
+
+const COLORS = ['#0a72e8', '#4fb3ff', '#ffb86b', '#ff7aa8', '#7be0a6', '#b79bff', '#ffd84d'];
+// Throw little pieces out from a point; big for a finished lesson, small for each Next.
+function burst(x, y, { count = 36, spread = 260, rise = 220, size = 1 } = {}) {
+  if (calm.matches) return;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('i');
+    p.className = 'burst';
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    p.style.background = COLORS[i % COLORS.length];
+    p.style.transform = `scale(${size})`;
+    if (i % 3 === 0) p.style.borderRadius = '50%';
+    document.body.appendChild(p);
+    const dx = (Math.random() - 0.5) * spread * 2, up = rise * (0.5 + Math.random() * 0.7);
+    const spin = (Math.random() - 0.5) * 900;
+    p.animate([
+      { transform: `translate(0, 0) rotate(0deg) scale(${size})`, opacity: 1 },
+      { transform: `translate(${dx * 0.6}px, ${-up}px) rotate(${spin * 0.5}deg) scale(${size})`, opacity: 1, offset: 0.35 },
+      { transform: `translate(${dx}px, ${up * 0.9}px) rotate(${spin}deg) scale(${size})`, opacity: 0 },
+    ], { duration: 900 + Math.random() * 700, easing: 'cubic-bezier(.2,.65,.4,1)' }).onfinish = () => p.remove();
+  }
+}
+function burstFrom(el, opts) {
+  const r = el.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, opts);
+}
+
+let toastTimer = null;
+function toast(text) {
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+let LESSONS = [];   // from lessons.json (shared with the server)
+let FLAT = [];      // every sign in course order: { li, si, lesson, sign }
+let pos = 0;        // index into FLAT
+
+// ---------------------------------------------------------------- lesson ---
+function render() {
+  const { li, si, lesson, sign } = FLAT[pos];
+  $('signName').textContent = sign.name;
+  $('signTip').textContent = sign.tip;
+  $('lessonNum').textContent = li + 1;
+  $('lessonTitle').textContent = lesson.title;
+  $('dots').innerHTML = lesson.signs.map((_, i) => `<span class="${i === si ? 'on' : i < si ? 'done' : ''}"></span>`).join('');
+  [...$('lessonMenu').children].forEach((b, i) => b.setAttribute('aria-current', i === li));
+  $('prevBtn').disabled = pos === 0;
+  $('nextBtn').disabled = pos === FLAT.length - 1;
+  showGif(sign);
+  try { localStorage.setItem(SAVE_KEY, String(pos)); } catch {}
+}
+
+// Swap the GIF only once it has loaded, so it never flashes blank.
+let gifToken = 0;
+function showGif(sign) {
+  const token = ++gifToken, url = signUrl(sign), demo = $('demo');
+  demo.classList.remove('failed');
+  const slow = setTimeout(() => token === gifToken && demo.classList.add('loading'), 150);
+  const img = new Image();
+  img.onload = () => {
+    if (token !== gifToken) return;
+    clearTimeout(slow);
+    $('gif').src = url;
+    $('gif').alt = 'Looping demonstration of the ASL sign for ' + sign.name;
+    const credit = sign.credit ? { text: sign.credit, url: sign.creditUrl } : GIPHY_CREDIT;
+    $('credit').textContent = credit.text;
+    $('credit').href = credit.url;
+    demo.classList.toggle('art', Boolean(sign.src));
+    demo.classList.remove('loading');
+  };
+  img.onerror = () => {
+    if (token !== gifToken) return;
+    clearTimeout(slow);
+    demo.classList.remove('loading');
+    demo.classList.add('failed');
+  };
+  img.src = url;
+  // Warm up the neighbours so Next/Previous feel instant.
+  [FLAT[pos + 1], FLAT[pos - 1]].forEach((n) => { if (n) new Image().src = signUrl(n.sign); });
+}
+
+// how: 'next' | 'prev' | 'pick' (lesson menu), for the sound and the slide direction.
+function moveTo(next, how = next > pos ? 'next' : 'prev') {
+  if (next < 0 || next >= FLAT.length || next === pos) return;
+  const finished = how === 'next' && FLAT[next].li !== FLAT[pos].li ? FLAT[pos].lesson : null;
+  pos = next;
+  const body = $('signBody');
+  body.classList.remove('enter');
+  body.classList.add('swap', how === 'prev' ? 'back' : 'fwd');
+  setTimeout(() => {
+    render();
+    body.classList.remove('swap', 'fwd', 'back');
+    void body.offsetWidth;            // restart the entrance animation
+    body.classList.add('enter');
+  }, 160);
+  if (finished) {
+    Sound.play('win');
+    burstFrom($('signName'), { count: 46 });
+    toast(`🎉 ${finished.title} complete!`);
+  } else {
+    Sound.play(how);
+    if (how === 'next') burstFrom($('nextBtn'), { count: 10, spread: 70, rise: 70, size: 0.7 });
+  }
+  tellCoach();
+}
+
+function toggleMenu(open) {
+  $('lessonMenu').hidden = !open;
+  $('lessonBtn').setAttribute('aria-expanded', open);
+  if (open) {
+    Sound.play('open');
+    $('lessonMenu').querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+  }
+}
+
+async function init() {
+  try {
+    LESSONS = (await (await fetch('/lessons.json')).json()).lessons;
+  } catch {
+    $('signName').textContent = 'Lessons unavailable';
+    $('signTip').textContent = 'Restart the SignCoach server and reload this page.';
+    return;
+  }
+  FLAT = LESSONS.flatMap((lesson, li) => lesson.signs.map((sign, si) => ({ li, si, lesson, sign })));
+  $('lessonCount').textContent = LESSONS.length;
+  $('lessonMenu').innerHTML = LESSONS.map((l, i) =>
+    `<button role="menuitem" data-li="${i}"><span class="n">${i + 1}</span>${l.title}</button>`).join('');
+  try { pos = Math.min(Math.max(parseInt(localStorage.getItem(SAVE_KEY), 10) || 0, 0), FLAT.length - 1); } catch {}
+  render();
+}
+
+$('prevBtn').onclick = () => moveTo(pos - 1);
+$('nextBtn').onclick = () => moveTo(pos + 1);
+$('lessonBtn').onclick = (e) => { e.stopPropagation(); toggleMenu($('lessonMenu').hidden); };
+$('signBody').addEventListener('animationend', (e) => { if (e.target === $('signBody')) $('signBody').classList.remove('enter'); });
+$('lessonMenu').onclick = (e) => {
+  const b = e.target.closest('button[data-li]');
+  if (!b) return;
+  toggleMenu(false);
+  moveTo(FLAT.findIndex((f) => f.li === Number(b.dataset.li)), 'pick');
+};
+document.addEventListener('click', (e) => { if (!e.target.closest('.picker')) toggleMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') return toggleMenu(false);
+  if (!$('lessonMenu').hidden || !FLAT.length) return;
+  if (e.key === 'ArrowRight') moveTo(pos + 1);
+  if (e.key === 'ArrowLeft') moveTo(pos - 1);
+});
+init();
+
+// ----------------------------------------------------------- live coach ---
+// A random id for this browser, so the server closes only this browser's previous call on a new start.
+const CLIENT_ID = (() => {
+  try {
+    let id = localStorage.getItem('signcoach.client');
+    if (!id) { id = crypto.randomUUID(); localStorage.setItem('signcoach.client', id); }
+    return id;
+  } catch { return crypto.randomUUID(); }
+})();
+
+let call = null;
+let conversationId = null;
+let coachHere = false;
+let startedOn = 0;      // sign shown when the lesson started (the greeting covers it)
+let switchTimer = null;
+
+function setView(state) { // 'idle' | 'joining' | 'live'
+  $('coachCard').classList.toggle('idle', state === 'idle');
+  $('startPanel').hidden = state !== 'idle';
+  $('joining').hidden = state !== 'joining';
+  $('controls').hidden = state === 'idle';
+  $('coachVideo').hidden = state !== 'live';
+  if (state === 'idle') $('selfVideo').hidden = true;
+}
+
+function showError(msg) {
+  $('error').textContent = msg;
+  $('error').hidden = !msg;
+}
+
+// Same wording as lesson_context() in server.py.
+function contextFor(p) {
+  const { li, si, lesson, sign } = FLAT[p];
+  return `The learner's screen now shows lesson ${li + 1} of ${LESSONS.length} (${lesson.title}), ` +
+         `sign ${si + 1} of ${lesson.signs.length}: ${sign.name}. How it's signed: ${sign.tip} ` +
+         'Coach this sign until they move on with the Next Sign or Previous Sign buttons or pick another lesson.';
+}
+
+function send(event_type, properties) {
+  if (!call || !conversationId) return;
+  const msg = { message_type: 'conversation', event_type, conversation_id: conversationId };
+  if (properties) msg.properties = properties;
+  call.sendAppMessage(msg, '*');
+}
+
+// When the learner changes signs mid-call (Next, Previous, arrow keys or the lesson menu), steer Mike to the
+// sign on screen: stop what he's saying, replace his context with the lesson, sign and tip, and ask him about it.
+// Quick clicks are batched, so Mike only hears about the sign the learner lands on.
+function tellCoach() {
+  if (!coachHere) return;
+  clearTimeout(switchTimer);
+  switchTimer = setTimeout(() => {
+    const { li, lesson, sign } = FLAT[pos];
+    send('conversation.interrupt');
+    send('conversation.overwrite_llm_context', { context: contextFor(pos) });
+    send('conversation.respond', {
+      text: `I moved to a new sign. My screen now shows lesson ${li + 1}, ${lesson.title}, and the sign "${sign.name}". ` +
+            `The tip under it says: "${sign.tip}" Can you coach me on this one?`,
+    });
+  }, 600);
+}
+
+function attach(el, track) {
+  el.srcObject = new MediaStream([track]);
+  el.play().catch(() => {});
+}
+
+async function startLesson() {
+  if (!FLAT.length) return;
+  showError('');
+  $('startBtn').disabled = true;
+  $('startBtn').textContent = 'Starting…';
+  Sound.play('start');
+  try {
+    const { li, si } = FLAT[pos];
+    const res = await fetch('/api/lesson', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lesson: li, sign: si, client: CLIENT_ID }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Could not start the lesson.');
+    conversationId = data.conversation_id;
+    startedOn = pos;
+
+    call = window.Daily.createCallObject();
+    call.on('track-started', ({ participant, track }) => {
+      if (!participant) return;
+      if (participant.local) {
+        if (track.kind === 'video') { attach($('selfVideo'), track); $('selfVideo').hidden = false; }
+        return;
+      }
+      if (track.kind === 'audio') attach($('coachAudio'), track);
+      if (track.kind === 'video') {
+        attach($('coachVideo'), track);
+        setView('live');
+        if (!coachHere) { coachHere = true; Sound.play('join'); if (pos !== startedOn) tellCoach(); }
+      }
+    });
+    call.on('track-stopped', ({ participant, track }) => {
+      if (participant && participant.local && track.kind === 'video') $('selfVideo').hidden = true;
+    });
+    call.on('participant-left', ({ participant }) => { if (!participant.local) endLesson(); });
+    call.on('camera-error', () => showError('Allow camera and microphone access for this page, then start again.'));
+    call.on('error', (e) => { showError((e && e.errorMsg) || 'The call was interrupted.'); endLesson(); });
+
+    setView('joining');
+    await call.join({ url: data.conversation_url });
+  } catch (e) {
+    showError(e.message || 'Could not start the lesson.');
+    endLesson();
+  } finally {
+    $('startBtn').disabled = false;
+    $('startBtn').textContent = 'Start lesson';
+  }
+}
+
+async function endLesson() {
+  const id = conversationId, c = call;
+  if (coachHere) Sound.play('end');
+  conversationId = null; call = null; coachHere = false;
+  clearTimeout(switchTimer);
+  setView('idle');
+  $('micBtn').classList.remove('off');
+  $('camBtn').classList.remove('off');
+  if (id) fetch(`/api/lesson/${encodeURIComponent(id)}/end`, { method: 'POST' }).catch(() => {});
+  if (c) { try { await c.leave(); } catch {} c.destroy(); }
+}
+
+$('startBtn').onclick = startLesson;
+$('endBtn').onclick = endLesson;
+$('micBtn').onclick = () => {
+  if (!call) return;
+  const on = !call.localAudio();
+  call.setLocalAudio(on);
+  $('micBtn').classList.toggle('off', !on);
+  $('micBtn').setAttribute('aria-label', on ? 'Mute microphone' : 'Unmute microphone');
+};
+$('camBtn').onclick = () => {
+  if (!call) return;
+  const on = !call.localVideo();
+  call.setLocalVideo(on);
+  $('camBtn').classList.toggle('off', !on);
+  $('camBtn').setAttribute('aria-label', on ? 'Turn camera off' : 'Turn camera on');
+};
+
+// Close the Tavus call if the tab is closed mid-lesson.
+addEventListener('pagehide', () => {
+  if (conversationId) navigator.sendBeacon(`/api/lesson/${encodeURIComponent(conversationId)}/end`);
+});
+</script>
+</body>
+</html>

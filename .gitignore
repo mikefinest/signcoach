@@ -1,0 +1,5 @@
+# secrets and local state: never commit these
+.env
+.signcoach.json
+__pycache__/
+.DS_Store
