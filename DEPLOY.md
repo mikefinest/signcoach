@@ -4,18 +4,29 @@
 
 The page is published at **https://mikefinest.github.io/signcoach/** (GitHub Pages, from this repository).
 Mike's calls need the Tavus key, which can't go on a public page, so the page asks `server.py` on the Mac,
-reached through a Cloudflare tunnel. `backend.json` holds that tunnel address. The Mac must stay on.
+reached through a free Cloudflare quick tunnel. `backend.json` holds that tunnel address. The Mac must
+stay on and awake.
 
-The sharing copy runs with:
+Run one command and leave it running:
+
+```
+python3 keep_online.py
+```
+
+It starts `server.py` on port 8002 and the tunnel, and checks the tunnel every 30 seconds. Cloudflare
+drops quick tunnels now and then (a short network hiccup is enough), and a new tunnel gets a new
+address. When that happens, `keep_online.py` opens a new tunnel, writes its address into
+`backend.json`, and pushes that one file, so the page follows within a minute or two. It also restarts
+`server.py` if that stops. Its logs go to `.logs/`. It needs `cloudflared` and `gh` (logged in to
+GitHub) in `.bin/` or on the PATH.
+
+The server it starts uses:
 
 ```
 SIGNCOACH_ALLOW_ORIGIN=https://mikefinest.github.io  # the GitHub page may start lessons without a key
 SIGNCOACH_MAX_LIVE=3          # lessons at once
 SIGNCOACH_MAX_PER_DAY=30      # lessons per 24 hours
-SIGNCOACH_PORT=8002
 ```
-
-If the tunnel restarts, its address changes: put the new one in `backend.json` and push.
 
 ## Later: Render (works with the Mac off)
 

@@ -35,7 +35,9 @@ After editing `lessons.json`, restart the server. The next lesson you start upda
 
 ## Putting it online
 
-Live at https://mikefinest.github.io/signcoach/ (the page on GitHub Pages; Mike's calls go through this Mac). See [DEPLOY.md](DEPLOY.md), which also covers moving to Render.
+Live at https://mikefinest.github.io/signcoach/ (the page on GitHub Pages; Mike's calls go through this Mac).
+Keep `python3 keep_online.py` running on the Mac: it runs the server and the tunnel and repairs the link on its own.
+See [DEPLOY.md](DEPLOY.md), which also covers moving to Render.
 
 ## Settings (`.env`)
 
