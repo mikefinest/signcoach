@@ -1,148 +1,148 @@
 {
-  "_about": "The SignCoach course. A sign's gif is a GIPHY id from the Sign with Robert channel (https://giphy.com/signwithrobert); src is a local GIF instead (the alphabet and numbers, made from drawings, see art/README.md), with credit and creditUrl shown on the demo. The tip is shown under the GIF and also tells the coach how the sign is made.",
+  "_about": "The SignCoach course. A sign's gif is a GIPHY id from the Sign with Robert channel (https://giphy.com/signwithrobert); src is a local GIF instead (the alphabet and numbers, made from drawings, see art/README.md), with credit and creditUrl shown on the demo. The tip is shown under the GIF and also tells the coach how the sign is made. say (optional) is what the page reads aloud when the sign appears; without it, the page says the name.",
   "lessons": [
     {
       "title": "Greetings",
       "signs": [
-        { "name": "Hello", "gif": "3o7TKNKOfKlIhbD3gY", "tip": "Flat hand at your temple, then move it outward like a friendly salute." },
-        { "name": "Goodbye", "gif": "3o7TKzb3i29i86BPJm", "tip": "Open hand facing out, then fold your fingers down and up a few times." },
-        { "name": "Good morning", "gif": "26FLchGgqamznV64E", "tip": "GOOD from your chin, then MORNING: one flat hand rises like the sun over your other arm." },
-        { "name": "How are you?", "gif": "26FLgm33ve3iUexZC", "tip": "Bent hands back to back, roll them up and forward, then point to the person." },
-        { "name": "I'm fine", "gif": "l4Jzd71ci3msO66ac", "tip": "Spread your fingers and tap your thumb on your chest." }
+        { "name": "Hello", "say": "Hello! A friendly way to greet someone.", "gif": "3o7TKNKOfKlIhbD3gY", "tip": "Flat hand at your temple, then move it outward like a friendly salute." },
+        { "name": "Goodbye", "say": "Goodbye! For when it's time to go.", "gif": "3o7TKzb3i29i86BPJm", "tip": "Open hand facing out, then fold your fingers down and up a few times." },
+        { "name": "Good morning", "say": "Good morning! A cheerful hello to start the day.", "gif": "26FLchGgqamznV64E", "tip": "GOOD from your chin, then MORNING: one flat hand rises like the sun over your other arm." },
+        { "name": "How are you?", "say": "How are you? Ask how someone is doing.", "gif": "26FLgm33ve3iUexZC", "tip": "Bent hands back to back, roll them up and forward, then point to the person." },
+        { "name": "I'm fine", "say": "I'm fine! Let someone know you're doing well.", "gif": "l4Jzd71ci3msO66ac", "tip": "Spread your fingers and tap your thumb on your chest." }
       ]
     },
     {
       "title": "Manners",
       "signs": [
-        { "name": "Please", "gif": "l0MYEXSLkUipy1zVK", "tip": "Flat hand on your chest, rubbing in a slow circle." },
-        { "name": "Thank you", "gif": "l0MYrlUnFtq25TQR2", "tip": "Fingertips on your chin, then move your hand forward toward the person." },
-        { "name": "Sorry", "gif": "3o7TKq0oNLk8ljH7vG", "tip": "Make a fist and rub it in a circle on your chest." },
-        { "name": "Excuse me", "gif": "3o7TKU1FW62vZvPGbS", "tip": "Brush your fingertips along your other palm, out toward its fingers." },
-        { "name": "You're welcome", "gif": "3o7TKSRNcdPmcNmTGo", "tip": "Flat hand from your chin out toward the person, like thank you, with a smile." }
+        { "name": "Please", "say": "Please! For asking nicely.", "gif": "l0MYEXSLkUipy1zVK", "tip": "Flat hand on your chest, rubbing in a slow circle." },
+        { "name": "Thank you", "say": "Thank you! Show someone you're grateful.", "gif": "l0MYrlUnFtq25TQR2", "tip": "Fingertips on your chin, then move your hand forward toward the person." },
+        { "name": "Sorry", "say": "Sorry! For when you want to apologize.", "gif": "3o7TKq0oNLk8ljH7vG", "tip": "Make a fist and rub it in a circle on your chest." },
+        { "name": "Excuse me", "say": "Excuse me! A polite way to get attention or get past.", "gif": "3o7TKU1FW62vZvPGbS", "tip": "Brush your fingertips along your other palm, out toward its fingers." },
+        { "name": "You're welcome", "say": "You're welcome! The kind reply to a thank you.", "gif": "3o7TKSRNcdPmcNmTGo", "tip": "Flat hand from your chin out toward the person, like thank you, with a smile." }
       ]
     },
     {
       "title": "Answers",
       "signs": [
-        { "name": "Yes", "gif": "l4Jz0THKhQLo61NBK", "tip": "Make a fist and bob it up and down, like a nodding head." },
-        { "name": "No", "gif": "l4Jz4faxuS1FiSEV2", "tip": "Snap your index and middle fingers shut against your thumb." },
-        { "name": "Maybe", "gif": "l4Jzdw22eZ8QEKCKQ", "tip": "Palms up, raise and lower your hands in turn, like a balance scale." },
-        { "name": "I understand", "gif": "l4Jz6lkydXsNEfuWk", "tip": "Fist beside your forehead, then flick your index finger up." },
-        { "name": "I don't know", "gif": "26FLfRk8VOFZOem9G", "tip": "Touch your fingertips to your forehead, then turn your hand away, palm out." }
+        { "name": "Yes", "say": "Yes! For agreeing.", "gif": "l4Jz0THKhQLo61NBK", "tip": "Make a fist and bob it up and down, like a nodding head." },
+        { "name": "No", "say": "No! For saying no, kindly and clearly.", "gif": "l4Jz4faxuS1FiSEV2", "tip": "Snap your index and middle fingers shut against your thumb." },
+        { "name": "Maybe", "say": "Maybe! For when you're not sure yet.", "gif": "l4Jzdw22eZ8QEKCKQ", "tip": "Palms up, raise and lower your hands in turn, like a balance scale." },
+        { "name": "I understand", "say": "I understand! Let someone know you got it.", "gif": "l4Jz6lkydXsNEfuWk", "tip": "Fist beside your forehead, then flick your index finger up." },
+        { "name": "I don't know", "say": "I don't know! For when you don't have the answer.", "gif": "26FLfRk8VOFZOem9G", "tip": "Touch your fingertips to your forehead, then turn your hand away, palm out." }
       ]
     },
     {
       "title": "Questions",
       "signs": [
-        { "name": "What?", "gif": "3o7TKN1heXwjTfwz6M", "tip": "Palms up, shake your hands slightly, with your eyebrows down." },
-        { "name": "Who?", "gif": "3o7TKNmitPvTnu2jao", "tip": "Index finger at your lips, wiggle it slightly, with your eyebrows down." },
-        { "name": "Where?", "gif": "26hisHLOWrfUaey8o", "tip": "Point your index finger up and wag it side to side, eyebrows down." },
-        { "name": "What's your name?", "gif": "3o7TKDJBonanzESryE", "tip": "YOUR (palm toward them), NAME (tap two fingers on two fingers), then WHAT." },
-        { "name": "Are you okay?", "gif": "26FL6SiwlHGO6zyms", "tip": "Fingerspell O-K toward the person, with your eyebrows raised." }
+        { "name": "What?", "say": "What? Ask about a thing.", "gif": "3o7TKN1heXwjTfwz6M", "tip": "Palms up, shake your hands slightly, with your eyebrows down." },
+        { "name": "Who?", "say": "Who? Ask about a person.", "gif": "3o7TKNmitPvTnu2jao", "tip": "Index finger at your lips, wiggle it slightly, with your eyebrows down." },
+        { "name": "Where?", "say": "Where? Ask about a place.", "gif": "26hisHLOWrfUaey8o", "tip": "Point your index finger up and wag it side to side, eyebrows down." },
+        { "name": "What's your name?", "say": "What's your name? Perfect for meeting someone new.", "gif": "3o7TKDJBonanzESryE", "tip": "YOUR (palm toward them), NAME (tap two fingers on two fingers), then WHAT." },
+        { "name": "Are you okay?", "say": "Are you okay? Check in on someone.", "gif": "26FL6SiwlHGO6zyms", "tip": "Fingerspell O-K toward the person, with your eyebrows raised." }
       ]
     },
     {
       "title": "Everyday needs",
       "signs": [
-        { "name": "Hungry", "gif": "l3vR0xkdFEz4tnfTq", "tip": "C-shaped hand at the top of your chest, then slide it down toward your stomach." },
-        { "name": "Eat", "gif": "l4Jzfu8o5qMf07hV6", "tip": "Bunch your fingertips together and tap them to your lips." },
-        { "name": "Drink", "gif": "l4JyRPtPMj6CksKf6", "tip": "Curve your hand like you're holding a cup and tip it toward your mouth." },
-        { "name": "Water", "gif": "26DOtNnaZuvgS5wTS", "tip": "Tap a W (three fingers up) on your chin twice." },
-        { "name": "Bathroom", "gif": "26DONjlzKa7fM9HUI", "tip": "Tuck your thumb between your first two fingers (a T) and shake it side to side." }
+        { "name": "Hungry", "say": "Hungry! For when you'd like something to eat.", "gif": "l3vR0xkdFEz4tnfTq", "tip": "C-shaped hand at the top of your chest, then slide it down toward your stomach." },
+        { "name": "Eat", "say": "Eat! For food and meals.", "gif": "l4Jzfu8o5qMf07hV6", "tip": "Bunch your fingertips together and tap them to your lips." },
+        { "name": "Drink", "say": "Drink! For anything you drink.", "gif": "l4JyRPtPMj6CksKf6", "tip": "Curve your hand like you're holding a cup and tip it toward your mouth." },
+        { "name": "Water", "say": "Water! Ask for a glass of water.", "gif": "26DOtNnaZuvgS5wTS", "tip": "Tap a W (three fingers up) on your chin twice." },
+        { "name": "Bathroom", "say": "Bathroom! Ask where the restroom is.", "gif": "26DONjlzKa7fM9HUI", "tip": "Tuck your thumb between your first two fingers (a T) and shake it side to side." }
       ]
     },
     {
       "title": "Helpful phrases",
       "signs": [
-        { "name": "Help", "gif": "l0MYQo0iDSTlnRifK", "tip": "Thumbs-up fist resting on your flat palm, then lift both hands together." },
-        { "name": "Please repeat", "gif": "l4JyS41E9OFXw7ixi", "tip": "PLEASE, then AGAIN: a bent hand arcs over and lands in your other palm." },
-        { "name": "Slow", "gif": "3oz8xDkbupIFAG2AWk", "tip": "Slide one hand slowly up the back of your other hand, toward the wrist." },
-        { "name": "Wait", "gif": "l0MYSzYfva1UzKyD6", "tip": "Hold your hands up, palms up, and wiggle your fingers." },
-        { "name": "Stop", "gif": "3oz8xvTLySRClnMMko", "tip": "Chop the edge of one flat hand down onto your other palm." }
+        { "name": "Help", "say": "Help! Ask for help, or offer it.", "gif": "l0MYQo0iDSTlnRifK", "tip": "Thumbs-up fist resting on your flat palm, then lift both hands together." },
+        { "name": "Please repeat", "say": "Please repeat! Ask someone to sign it again.", "gif": "l4JyS41E9OFXw7ixi", "tip": "PLEASE, then AGAIN: a bent hand arcs over and lands in your other palm." },
+        { "name": "Slow", "say": "Slow! Ask someone to sign more slowly.", "gif": "3oz8xDkbupIFAG2AWk", "tip": "Slide one hand slowly up the back of your other hand, toward the wrist." },
+        { "name": "Wait", "say": "Wait! Ask someone to hold on a moment.", "gif": "l0MYSzYfva1UzKyD6", "tip": "Hold your hands up, palms up, and wiggle your fingers." },
+        { "name": "Stop", "say": "Stop! For stopping right away.", "gif": "3oz8xvTLySRClnMMko", "tip": "Chop the edge of one flat hand down onto your other palm." }
       ]
     },
     {
       "title": "Feelings",
       "signs": [
-        { "name": "Happy", "gif": "3o7TKFpahYpUp4g0N2", "tip": "Flat hands brush up your chest a few times, with a smile." },
-        { "name": "Sad", "gif": "3o7TKVhsMTczdAzMB2", "tip": "Open hands in front of your face, slide them down, with a sad face." },
-        { "name": "Love", "gif": "l4Jz6dIf7UUy4YwXm", "tip": "Cross your fists over your chest, like a hug." },
-        { "name": "Like", "gif": "l4JyK1dzgcrAKfjRS", "tip": "Thumb and middle finger on your chest, pull out and pinch them together." },
-        { "name": "Bad", "gif": "l0MYL34CVEqLK27yU", "tip": "Fingertips on your chin, then flip your hand down, palm down." }
+        { "name": "Happy", "say": "Happy! Share that you're feeling good.", "gif": "3o7TKFpahYpUp4g0N2", "tip": "Flat hands brush up your chest a few times, with a smile." },
+        { "name": "Sad", "say": "Sad! Share that you're feeling down.", "gif": "3o7TKVhsMTczdAzMB2", "tip": "Open hands in front of your face, slide them down, with a sad face." },
+        { "name": "Love", "say": "Love! For the people and things you love.", "gif": "l4Jz6dIf7UUy4YwXm", "tip": "Cross your fists over your chest, like a hug." },
+        { "name": "Like", "say": "Like! For things you enjoy.", "gif": "l4JyK1dzgcrAKfjRS", "tip": "Thumb and middle finger on your chest, pull out and pinch them together." },
+        { "name": "Bad", "say": "Bad! For when something isn't good.", "gif": "l0MYL34CVEqLK27yU", "tip": "Fingertips on your chin, then flip your hand down, palm down." }
       ]
     },
     {
       "title": "Family & friends",
       "signs": [
-        { "name": "Friend", "gif": "3o7TKxJ9b7iHDWj0pa", "tip": "Hook your index fingers together, then flip and hook them the other way." },
-        { "name": "Family", "gif": "3o7TKoGpYpK5Gct9gA", "tip": "Two F hands, palms out, circle outward until your pinkies meet." },
-        { "name": "Mother", "gif": "3o7TKOMlsNLawB8B9K", "tip": "Spread your fingers and tap your thumb on your chin." },
-        { "name": "Father", "gif": "l0MYQcLKwtl5v6H1S", "tip": "Spread your fingers and tap your thumb on your forehead." }
+        { "name": "Friend", "say": "Friend! For the people close to you.", "gif": "3o7TKxJ9b7iHDWj0pa", "tip": "Hook your index fingers together, then flip and hook them the other way." },
+        { "name": "Family", "say": "Family! Talk about your loved ones.", "gif": "3o7TKoGpYpK5Gct9gA", "tip": "Two F hands, palms out, circle outward until your pinkies meet." },
+        { "name": "Mother", "say": "Mother! Talk about your mom.", "gif": "3o7TKOMlsNLawB8B9K", "tip": "Spread your fingers and tap your thumb on your chin." },
+        { "name": "Father", "say": "Father! Talk about your dad.", "gif": "l0MYQcLKwtl5v6H1S", "tip": "Spread your fingers and tap your thumb on your forehead." }
       ]
     },
     {
       "title": "About you",
       "signs": [
-        { "name": "Me", "gif": "3o7TKOJzz2qzavOyiY", "tip": "Point to your own chest with your index finger." },
-        { "name": "You", "gif": "3o7TKLtUpzkQD045Vu", "tip": "Point your index finger at the person." },
-        { "name": "Deaf", "gif": "3o7TKW5GfTabRXKRMI", "tip": "Touch your index finger near your ear, then near your mouth." },
-        { "name": "Sign language", "gif": "l0MYEWlqJso5SLvKo", "tip": "Index fingers circle around each other in front of you, like pedaling." }
+        { "name": "Me", "say": "Me! Point to yourself.", "gif": "3o7TKOJzz2qzavOyiY", "tip": "Point to your own chest with your index finger." },
+        { "name": "You", "say": "You! Point to the person you're talking with.", "gif": "3o7TKLtUpzkQD045Vu", "tip": "Point your index finger at the person." },
+        { "name": "Deaf", "say": "Deaf! For Deaf people and Deaf culture.", "gif": "3o7TKW5GfTabRXKRMI", "tip": "Touch your index finger near your ear, then near your mouth." },
+        { "name": "Sign language", "say": "Sign language! The language you're learning right now.", "gif": "l0MYEWlqJso5SLvKo", "tip": "Index fingers circle around each other in front of you, like pedaling." }
       ]
     },
     {
       "title": "Alphabet A–I",
       "signs": [
-        { "name": "A", "src": "art/gifs/letter-a.gif", "tip": "Make a fist with your thumb resting against the side of your index finger.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_A.svg" },
-        { "name": "B", "src": "art/gifs/letter-b.gif", "tip": "Hold four fingers straight up together, with your thumb folded across your palm.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_B.svg" },
-        { "name": "C", "src": "art/gifs/letter-c.gif", "tip": "Curve your fingers and thumb into a C, as if holding a cup.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_C.svg" },
-        { "name": "D", "src": "art/gifs/letter-d.gif", "tip": "Point your index finger up; the other fingertips touch your thumb in a circle.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_D.svg" },
-        { "name": "E", "src": "art/gifs/letter-e.gif", "tip": "Curl your fingertips down to rest on your thumb, tucked under them.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_E.svg" },
-        { "name": "F", "src": "art/gifs/letter-f.gif", "tip": "Touch your index fingertip to your thumb; the other three fingers stay up.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_F.svg" },
-        { "name": "G", "src": "art/gifs/letter-g.gif", "tip": "Point your index finger and thumb sideways, parallel, like a small pinch.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_G.svg" },
-        { "name": "H", "src": "art/gifs/letter-h.gif", "tip": "Point your index and middle fingers sideways together, thumb tucked.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_H.svg" },
-        { "name": "I", "src": "art/gifs/letter-i.gif", "tip": "Make a fist and raise just your pinky.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_I.svg" }
+        { "name": "A", "say": "Letter A, as in apple.", "src": "art/gifs/letter-a.gif", "tip": "Make a fist with your thumb resting against the side of your index finger.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_A.svg" },
+        { "name": "B", "say": "Letter B, as in ball.", "src": "art/gifs/letter-b.gif", "tip": "Hold four fingers straight up together, with your thumb folded across your palm.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_B.svg" },
+        { "name": "C", "say": "Letter C, as in cat.", "src": "art/gifs/letter-c.gif", "tip": "Curve your fingers and thumb into a C, as if holding a cup.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_C.svg" },
+        { "name": "D", "say": "Letter D, as in dog.", "src": "art/gifs/letter-d.gif", "tip": "Point your index finger up; the other fingertips touch your thumb in a circle.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_D.svg" },
+        { "name": "E", "say": "Letter E, as in egg.", "src": "art/gifs/letter-e.gif", "tip": "Curl your fingertips down to rest on your thumb, tucked under them.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_E.svg" },
+        { "name": "F", "say": "Letter F, as in fish.", "src": "art/gifs/letter-f.gif", "tip": "Touch your index fingertip to your thumb; the other three fingers stay up.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_F.svg" },
+        { "name": "G", "say": "Letter G, as in goat.", "src": "art/gifs/letter-g.gif", "tip": "Point your index finger and thumb sideways, parallel, like a small pinch.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_G.svg" },
+        { "name": "H", "say": "Letter H, as in hat.", "src": "art/gifs/letter-h.gif", "tip": "Point your index and middle fingers sideways together, thumb tucked.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_H.svg" },
+        { "name": "I", "say": "Letter I, as in ice cream.", "src": "art/gifs/letter-i.gif", "tip": "Make a fist and raise just your pinky.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_I.svg" }
       ]
     },
     {
       "title": "Alphabet J–R",
       "signs": [
-        { "name": "J", "src": "art/gifs/letter-j.gif", "tip": "Make an I, then draw a J in the air with your pinky, twisting your wrist.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_J.svg" },
-        { "name": "K", "src": "art/gifs/letter-k.gif", "tip": "Raise your index and middle fingers in a V, thumb tip between them.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_K.svg" },
-        { "name": "L", "src": "art/gifs/letter-l.gif", "tip": "Raise your index finger and stick your thumb out to make an L.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_L.svg" },
-        { "name": "M", "src": "art/gifs/letter-m.gif", "tip": "Fold your first three fingers down over your tucked thumb.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_M.svg" },
-        { "name": "N", "src": "art/gifs/letter-n.gif", "tip": "Fold your first two fingers down over your tucked thumb.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_N.svg" },
-        { "name": "O", "src": "art/gifs/letter-o.gif", "tip": "Bring all your fingertips to meet your thumb in a round O.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_O.svg" },
-        { "name": "P", "src": "art/gifs/letter-p.gif", "tip": "Make a K, then tip your hand so your fingers point down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_P.svg" },
-        { "name": "Q", "src": "art/gifs/letter-q.gif", "tip": "Make a G, then tip it so your index finger and thumb point down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_Q.svg" },
-        { "name": "R", "src": "art/gifs/letter-r.gif", "tip": "Cross your middle finger over your index finger.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_R.svg" }
+        { "name": "J", "say": "Letter J, as in juice.", "src": "art/gifs/letter-j.gif", "tip": "Make an I, then draw a J in the air with your pinky, twisting your wrist.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_J.svg" },
+        { "name": "K", "say": "Letter K, as in kite.", "src": "art/gifs/letter-k.gif", "tip": "Raise your index and middle fingers in a V, thumb tip between them.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_K.svg" },
+        { "name": "L", "say": "Letter L, as in lion.", "src": "art/gifs/letter-l.gif", "tip": "Raise your index finger and stick your thumb out to make an L.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_L.svg" },
+        { "name": "M", "say": "Letter M, as in moon.", "src": "art/gifs/letter-m.gif", "tip": "Fold your first three fingers down over your tucked thumb.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_M.svg" },
+        { "name": "N", "say": "Letter N, as in nest.", "src": "art/gifs/letter-n.gif", "tip": "Fold your first two fingers down over your tucked thumb.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_N.svg" },
+        { "name": "O", "say": "Letter O, as in orange.", "src": "art/gifs/letter-o.gif", "tip": "Bring all your fingertips to meet your thumb in a round O.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_O.svg" },
+        { "name": "P", "say": "Letter P, as in pizza.", "src": "art/gifs/letter-p.gif", "tip": "Make a K, then tip your hand so your fingers point down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_P.svg" },
+        { "name": "Q", "say": "Letter Q, as in queen.", "src": "art/gifs/letter-q.gif", "tip": "Make a G, then tip it so your index finger and thumb point down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_Q.svg" },
+        { "name": "R", "say": "Letter R, as in rainbow.", "src": "art/gifs/letter-r.gif", "tip": "Cross your middle finger over your index finger.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_R.svg" }
       ]
     },
     {
       "title": "Alphabet S–Z",
       "signs": [
-        { "name": "S", "src": "art/gifs/letter-s.gif", "tip": "Make a fist with your thumb wrapped across the front of your fingers.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_S.svg" },
-        { "name": "T", "src": "art/gifs/letter-t.gif", "tip": "Make a fist with your thumb tucked between your index and middle fingers.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_T.svg" },
-        { "name": "U", "src": "art/gifs/letter-u.gif", "tip": "Hold your index and middle fingers straight up, together.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_U.svg" },
-        { "name": "V", "src": "art/gifs/letter-v.gif", "tip": "Hold your index and middle fingers up and apart, like a peace sign.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_V.svg" },
-        { "name": "W", "src": "art/gifs/letter-w.gif", "tip": "Raise your index, middle, and ring fingers, spread; your thumb holds the pinky down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_W.svg" },
-        { "name": "X", "src": "art/gifs/letter-x.gif", "tip": "Make a fist and crook your index finger like a hook.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_X.svg" },
-        { "name": "Y", "src": "art/gifs/letter-y.gif", "tip": "Stick out your thumb and pinky; fold the middle three fingers down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_Y.svg" },
-        { "name": "Z", "src": "art/gifs/letter-z.gif", "tip": "Draw a Z in the air with your index finger.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_Z.svg" }
+        { "name": "S", "say": "Letter S, as in sun.", "src": "art/gifs/letter-s.gif", "tip": "Make a fist with your thumb wrapped across the front of your fingers.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_S.svg" },
+        { "name": "T", "say": "Letter T, as in tree.", "src": "art/gifs/letter-t.gif", "tip": "Make a fist with your thumb tucked between your index and middle fingers.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_T.svg" },
+        { "name": "U", "say": "Letter U, as in umbrella.", "src": "art/gifs/letter-u.gif", "tip": "Hold your index and middle fingers straight up, together.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_U.svg" },
+        { "name": "V", "say": "Letter V, as in violin.", "src": "art/gifs/letter-v.gif", "tip": "Hold your index and middle fingers up and apart, like a peace sign.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_V.svg" },
+        { "name": "W", "say": "Letter W, as in whale.", "src": "art/gifs/letter-w.gif", "tip": "Raise your index, middle, and ring fingers, spread; your thumb holds the pinky down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_W.svg" },
+        { "name": "X", "say": "Letter X, as in x-ray.", "src": "art/gifs/letter-x.gif", "tip": "Make a fist and crook your index finger like a hook.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_X.svg" },
+        { "name": "Y", "say": "Letter Y, as in yo-yo.", "src": "art/gifs/letter-y.gif", "tip": "Stick out your thumb and pinky; fold the middle three fingers down.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_Y.svg" },
+        { "name": "Z", "say": "Letter Z, as in zebra.", "src": "art/gifs/letter-z.gif", "tip": "Draw a Z in the air with your index finger.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_Z.svg" }
       ]
     },
     {
       "title": "Numbers 1–10",
       "signs": [
-        { "name": "1", "src": "art/gifs/number-1.gif", "tip": "Hold up your index finger.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_1.jpg" },
-        { "name": "2", "src": "art/gifs/number-2.gif", "tip": "Hold up your index and middle fingers.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_2.jpg" },
-        { "name": "3", "src": "art/gifs/number-3.gif", "tip": "Hold up your thumb, index, and middle fingers.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_3.jpg" },
-        { "name": "4", "src": "art/gifs/number-4.gif", "tip": "Hold up four fingers with your thumb tucked into your palm.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_4.jpg" },
-        { "name": "5", "src": "art/gifs/number-5.gif", "tip": "Spread all five fingers open.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_5.jpg" },
-        { "name": "6", "src": "art/gifs/number-6.gif", "tip": "Touch your thumb to your pinky; the other three fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_6.jpg" },
-        { "name": "7", "src": "art/gifs/number-7.gif", "tip": "Touch your thumb to your ring finger; the other fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_7.jpg" },
-        { "name": "8", "src": "art/gifs/number-8.gif", "tip": "Touch your thumb to your middle finger; the other fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_8.jpg" },
-        { "name": "9", "src": "art/gifs/number-9.gif", "tip": "Touch your thumb to your index finger; the other fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_9.jpg" },
-        { "name": "10", "src": "art/gifs/number-10.gif", "tip": "Make a thumbs-up and give it a little shake side to side.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_A.svg" }
+        { "name": "1", "say": "Number one.", "src": "art/gifs/number-1.gif", "tip": "Hold up your index finger.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_1.jpg" },
+        { "name": "2", "say": "Number two.", "src": "art/gifs/number-2.gif", "tip": "Hold up your index and middle fingers.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_2.jpg" },
+        { "name": "3", "say": "Number three.", "src": "art/gifs/number-3.gif", "tip": "Hold up your thumb, index, and middle fingers.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_3.jpg" },
+        { "name": "4", "say": "Number four.", "src": "art/gifs/number-4.gif", "tip": "Hold up four fingers with your thumb tucked into your palm.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_4.jpg" },
+        { "name": "5", "say": "Number five.", "src": "art/gifs/number-5.gif", "tip": "Spread all five fingers open.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_5.jpg" },
+        { "name": "6", "say": "Number six.", "src": "art/gifs/number-6.gif", "tip": "Touch your thumb to your pinky; the other three fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_6.jpg" },
+        { "name": "7", "say": "Number seven.", "src": "art/gifs/number-7.gif", "tip": "Touch your thumb to your ring finger; the other fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_7.jpg" },
+        { "name": "8", "say": "Number eight.", "src": "art/gifs/number-8.gif", "tip": "Touch your thumb to your middle finger; the other fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_8.jpg" },
+        { "name": "9", "say": "Number nine.", "src": "art/gifs/number-9.gif", "tip": "Touch your thumb to your index finger; the other fingers stay up.", "credit": "Drawing: Snailsmakemehappy · CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_9.jpg" },
+        { "name": "10", "say": "Number ten.", "src": "art/gifs/number-10.gif", "tip": "Make a thumbs-up and give it a little shake side to side.", "credit": "Drawing: wpclipart · public domain", "creditUrl": "https://commons.wikimedia.org/wiki/File:Sign_language_A.svg" }
       ]
     }
   ]

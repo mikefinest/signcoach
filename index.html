@@ -257,6 +257,47 @@
   .demo.art .credit { left: 6px; top: 6px; background: rgba(255,255,255,.85); color: var(--muted); font-weight: 500; }
   .tip { margin: 0; max-width: 460px; text-align: center; color: var(--muted); font-size: 17px; }
 
+  /* the sign's word, big and soft behind its name (sized to fit by fitGhost) */
+  .sign { isolation: isolate; }
+  .sign-body { position: relative; z-index: 1; }
+  .ghost {
+    position: absolute; left: 8px; right: 8px; top: 30%; z-index: 0;
+    display: flex; justify-content: center;
+    transform: translateY(-50%); pointer-events: none; user-select: none; -webkit-user-select: none;
+  }
+  .ghost-word {
+    display: inline-block; max-width: 100%; padding: .1em .08em .18em;
+    font-size: 120px; font-weight: 850; line-height: .9; letter-spacing: -0.045em;
+    text-align: center; text-wrap: balance;
+    background: linear-gradient(115deg, #d6e6ff 0%, #e6deff 45%, #ffe1d2 100%) 0 0 / 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    transition: opacity .16s ease, transform .16s ease, filter .16s ease;
+    animation: shimmer 14s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer { to { background-position: 100% 0; } }
+  .ghost.out .ghost-word { opacity: 0; transform: translateX(var(--gx, -50px)) scale(.97); filter: blur(4px); }
+  .ghost.in .ghost-word { transition: none; animation: ghostIn .8s cubic-bezier(.22,1,.36,1), shimmer 14s ease-in-out infinite alternate; }
+  @keyframes ghostIn { from { opacity: 0; transform: translateX(var(--gx, 70px)) scale(1.08); filter: blur(8px); } }
+
+  /* the name, truly centered, with a replay button beside it */
+  .name-row { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 10px; }
+  .name-row h1 { grid-column: 2; min-width: 0; text-shadow: 0 0 3px #fff, 0 0 12px #fff, 0 0 24px #fff; }  /* stays crisp over the big word */
+  .say-btn {
+    grid-column: 3; justify-self: start;
+    width: 40px; height: 40px; border: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent-tint); color: var(--accent);
+    box-shadow: 0 3px 0 #cfe1fa;
+    transition: transform .12s ease, background .15s ease, color .15s ease, box-shadow .12s ease;
+  }
+  .say-btn:hover { background: #dcebfd; transform: translateY(-1px); }
+  .say-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cfe1fa; }
+  .say-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .say-btn.speaking { background: var(--accent); color: #fff; box-shadow: 0 3px 0 var(--accent-dark); }
+  .say-btn.speaking .w1 { animation: waveBlink 1s ease-in-out infinite; }
+  .say-btn.speaking .w2 { animation: waveBlink 1s ease-in-out .25s infinite; }
+  @keyframes waveBlink { 50% { opacity: .2; } }
+
   /* ---------- bottom nav ---------- */
   .nav { display: flex; justify-content: center; gap: 16px; padding: 24px 32px 32px; }
   .btn {
@@ -271,7 +312,105 @@
   .btn.secondary:active:not(:disabled) { box-shadow: 0 1px 0 var(--line); }
   .btn:hover:not(:disabled) { transform: translateY(-1px); }
   .btn:disabled { opacity: .4; cursor: default; }
-  .btn:focus-visible, .round:focus-visible, .icon-btn:focus-visible, .lesson-pill:focus-visible, .menu button:focus-visible { outline: 3px solid rgba(10,114,232,.35); outline-offset: 3px; }
+  .btn:focus-visible, .round:focus-visible, .icon-btn:focus-visible, .lesson-pill:focus-visible, .menu button:focus-visible,
+  .say-btn:focus-visible, .why-link:focus-visible, .intro-x:focus-visible { outline: 3px solid rgba(10,114,232,.35); outline-offset: 3px; }
+
+  /* ---------- Why ASL? intro (shown on the first visit, reopened from the top bar) ---------- */
+  .why-link {
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 12px 0 9px; border: 0; border-radius: 999px;
+    background: none; color: var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap;
+    transition: background .15s ease, color .15s ease;
+  }
+  .why-link:hover { background: var(--soft); color: var(--ink); }
+  .why-link .e { font-size: 17px; line-height: 1; }
+  body.intro-open { overflow: hidden; }
+  .intro {
+    width: min(940px, calc(100% - 32px)); max-width: none;
+    max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+    margin: auto; padding: 0; border: 0; border-radius: 32px;
+    background: linear-gradient(160deg, #eef5ff 0%, #f5efff 55%, #fff3ec 100%);
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 30px 80px rgba(30,50,100,.28);
+    overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.18) transparent;
+  }
+  .intro::backdrop { background: rgba(35,45,80,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .intro[open] { animation: introIn .5s cubic-bezier(.34,1.4,.64,1); }
+  .intro[open]::backdrop { animation: fadeIn .3s ease; }
+  .intro.closing { animation: introOut .22s ease forwards; }
+  .intro.closing::backdrop { animation: fadeOut .22s ease forwards; }
+  @keyframes introIn { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+  @keyframes introOut { to { opacity: 0; transform: translateY(14px) scale(.96); } }
+  @keyframes fadeIn { from { opacity: 0; } }
+  @keyframes fadeOut { to { opacity: 0; } }
+  .intro-x {
+    position: absolute; right: 14px; top: 14px; z-index: 2;
+    width: 36px; height: 36px; border: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.75); color: var(--muted);
+    transition: background .15s ease, color .15s ease, transform .12s ease;
+  }
+  .intro-x:hover { background: #fff; color: var(--ink); }
+  .intro-x:active { transform: scale(.92); }
+  .intro-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .intro-inner { padding: 28px 32px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; outline: none; }
+  .hero { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+  .hero span {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 23px;
+    background: #fff; box-shadow: 0 6px 18px rgba(10,114,232,.15);
+    animation: bob 3.6s ease-in-out infinite;
+  }
+  .hero span:nth-child(2) { width: 60px; height: 60px; font-size: 31px; animation-delay: -1.2s; }
+  .hero span:nth-child(3) { animation-delay: -2.4s; }
+  .intro h2 { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 750; letter-spacing: -0.025em; }
+  .intro .lede { margin: 6px 0 0; max-width: 620px; color: var(--muted); font-size: 16px; text-wrap: balance; }
+  .facts { width: 100%; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+  .fact {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: 12px;
+    padding: 16px 20px 18px; border-radius: 22px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+  }
+  .intro[open] .fact { animation: factIn .55s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 80ms + 140ms); }
+  @keyframes factIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  .fact .ico {
+    width: 42px; height: 42px; border-radius: 13px;
+    display: grid; place-items: center; font-size: 22px; background: var(--tint);
+  }
+  .fact:hover .ico span { animation: wiggle .6s ease; }
+  .fact .ico span { display: inline-block; }
+  @keyframes wiggle { 25% { transform: rotate(-14deg) scale(1.1); } 60% { transform: rotate(10deg) scale(1.1); } }
+  .fact h3 { margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  .fact p, .fact li { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+  .fact > p, .fact > ul { grid-column: 1 / -1; margin-top: 10px; }
+  .fact ul { padding: 0; list-style: none; display: grid; gap: 6px; }
+  .fact li { display: flex; gap: 9px; }
+  .fact li span { flex: none; }
+  .fact .note { margin-top: 10px; padding: 8px 11px; border-radius: 12px; display: flex; gap: 8px; background: var(--tint); color: #3a3a3f; font-size: 14px; line-height: 1.4; }
+  .fact .note span { flex: none; }
+  .intro-cta {
+    position: sticky; bottom: 0; z-index: 1;
+    display: flex; justify-content: center;
+    padding: 16px 24px 20px;
+    background: linear-gradient(rgba(255,244,238,0), #fff4ee 48%);
+  }
+  .intro-cta .btn { min-width: 250px; }
+  @media (max-width: 640px) {
+    .intro { width: calc(100% - 20px); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); border-radius: 26px; }
+    .intro-inner { padding: 26px 16px 4px; }
+    .hero span { width: 42px; height: 42px; font-size: 21px; }
+    .hero span:nth-child(2) { width: 56px; height: 56px; font-size: 29px; }
+    .intro h2 { font-size: 26px; }
+    .intro .lede { font-size: 15px; }
+    .facts { grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+    .fact { padding: 14px 16px 16px; border-radius: 20px; }
+    .fact .ico { width: 38px; height: 38px; font-size: 20px; border-radius: 12px; }
+    .fact > p, .fact > ul { margin-top: 8px; }
+    .intro-cta { padding: 16px 16px 18px; }
+    .intro-cta .btn { min-width: 0; width: 100%; }
+  }
 
   /* ---------- narrow screens ---------- */
   @media (max-width: 860px) {
@@ -293,9 +432,28 @@
     .sign h1 { font-size: 34px; }
     .nav { position: sticky; bottom: 0; padding: 14px 16px 20px; gap: 12px; background: linear-gradient(rgba(243,245,251,0), rgba(243,245,251,.94) 35%); }
     .btn { min-width: 0; flex: 1; padding: 14px 12px; }
+    .say-btn { width: 36px; height: 36px; }
+    .say-btn svg { width: 18px; height: 18px; }
+  }
+  @media (max-width: 560px) {
+    .why-link { width: 34px; height: 34px; padding: 0; justify-content: center; background: var(--soft); }
+    .why-link .t { display: none; }
+    .why-link .e { font-size: 16px; }
+  }
+  @media (max-width: 380px) {
+    .brand { font-size: 17px; }
+    .top-right { gap: 6px; }
+    .lesson-pill { padding: 7px 10px 7px 12px; font-size: 14px; }
+  }
+  @media (max-width: 360px) {
+    .lesson-pill .lbl { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .blob, .wavy, .avatar-wrap, .avatar-wrap .ring, .sign-body.enter, .sign-body.enter h1, .dots span.on, .menu:not([hidden]) { animation: none !important; }
+    .blob, .wavy, .avatar-wrap, .avatar-wrap .ring, .sign-body.enter, .sign-body.enter h1, .dots span.on, .menu:not([hidden]),
+    .ghost-word, .ghost.in .ghost-word, .say-btn.speaking .w1, .say-btn.speaking .w2, .hero span, .fact:hover .ico span,
+    .intro[open], .intro.closing, .intro[open] .fact { animation: none !important; }
+    .intro[open]::backdrop, .intro.closing::backdrop { animation: none !important; }
+    .ghost-word { transition: none !important; }
     .floaty { display: none; }
   }
   @media (max-height: 620px) and (min-width: 861px) {
@@ -313,12 +471,15 @@
 <header class="topbar">
   <div class="brand"><span class="mark" aria-hidden="true"><span class="wavy">👋</span></span>SignCoach</div>
   <div class="top-right">
-  <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sound effects" title="Sound effects">
+  <button class="why-link" id="whyBtn" aria-haspopup="dialog" aria-label="Why ASL?" title="Why ASL?">
+    <span class="e" aria-hidden="true">🤟</span><span class="t">Why ASL?</span>
+  </button>
+  <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sound and voice" title="Sound and voice">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
   </button>
   <div class="picker">
     <button class="lesson-pill" id="lessonBtn" aria-haspopup="true" aria-expanded="false" aria-controls="lessonMenu">
-      <span>Lesson <b id="lessonNum">1</b> of <span id="lessonCount">1</span></span>
+      <span><span class="lbl">Lesson </span><b id="lessonNum">1</b> of <span id="lessonCount">1</span></span>
       <span class="sep">·</span><span class="ttl" id="lessonTitle"></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
@@ -364,11 +525,17 @@
   </section>
 
   <!-- Right: current sign -->
-  <section class="card sign" aria-label="Current sign">
+  <section class="card sign" id="signCard" aria-label="Current sign">
     <div class="toast" id="toast" role="status"></div>
+    <div class="ghost" id="ghost" aria-hidden="true"><span class="ghost-word" id="ghostWord"></span></div>
     <div class="sign-body" id="signBody">
       <div class="dots" id="dots" aria-hidden="true"></div>
-      <h1 id="signName" aria-live="polite">&nbsp;</h1>
+      <div class="name-row" id="nameRow">
+        <h1 id="signName" aria-live="polite">&nbsp;</h1>
+        <button class="say-btn" id="sayBtn" aria-label="Hear this sign's name" title="Hear it" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        </button>
+      </div>
       <div class="demo loading" id="demo">
         <img id="gif" alt="">
         <a class="credit" id="credit" href="https://giphy.com/signwithrobert" target="_blank" rel="noopener">Sign with Robert · GIPHY</a>
@@ -384,6 +551,50 @@
   <button class="btn primary" id="nextBtn">Next Sign</button>
 </footer>
 
+<!-- A short welcome: what ASL is, who uses it, and why it matters. Shown once, then from "Why ASL?" in the top bar. -->
+<dialog class="intro" id="intro" aria-labelledby="introTitle">
+  <button class="intro-x" id="introClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="intro-inner" tabindex="-1" autofocus>
+    <div class="hero" aria-hidden="true"><span>👋</span><span>🤟</span><span>💙</span></div>
+    <h2 id="introTitle">Why learn ASL?</h2>
+    <p class="lede">What American Sign Language is, who uses it, and why a few signs matter.</p>
+    <div class="facts">
+      <article class="fact" style="--i:0; --tint:#e2edff">
+        <span class="ico" aria-hidden="true"><span>🤟</span></span>
+        <h3>A language of its own</h3>
+        <p>ASL is a complete, natural language with its own grammar, expressed with the hands, face and body. It grew in American Deaf communities around the American School for the Deaf (Hartford, 1817), with roots in French Sign Language and local signing.</p>
+        <p class="note"><span aria-hidden="true">🌍</span>It isn't universal: other countries have their own sign languages.</p>
+      </article>
+      <article class="fact" style="--i:1; --tint:#dcf5e7">
+        <span class="ico" aria-hidden="true"><span>🤝</span></span>
+        <h3>Who uses it</h3>
+        <p>Deaf and hard-of-hearing people in the US and parts of Canada, and the families, friends, interpreters and coworkers who sign with them. It also helps people who can hear but are non-speaking or have limited speech.</p>
+        <p class="note"><span aria-hidden="true">✋</span>Many DeafBlind people sign through touch, with tactile ASL or Protactile.</p>
+      </article>
+      <article class="fact" style="--i:2; --tint:#ffe4ec">
+        <span class="ico" aria-hidden="true"><span>💙</span></span>
+        <h3>Why it matters</h3>
+        <p>Taking care of each other starts with being understood. Signing is about inclusion and respect, so everyone can be part of the conversation. Even a few signs can turn an awkward moment into a real connection.</p>
+      </article>
+      <article class="fact" style="--i:3; --tint:#ffeedd">
+        <span class="ico" aria-hidden="true"><span>✨</span></span>
+        <h3>Good manners</h3>
+        <ul>
+          <li><span aria-hidden="true">👋</span>Wave, or lightly tap a shoulder, to get attention.</li>
+          <li><span aria-hidden="true">👀</span>Face the person, so they can see you sign.</li>
+          <li><span aria-hidden="true">🔉</span>No need to shout. It doesn't help.</li>
+          <li><span aria-hidden="true">💬</span>Ask how they prefer to communicate.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <div class="intro-cta">
+    <button class="btn primary" id="introGo">Let's start signing <span class="wavy" aria-hidden="true">👋</span></button>
+  </div>
+</dialog>
+
 <script>
 const $ = (id) => document.getElementById(id);
 // A sign's demo is a GIPHY id (gif) or a local file (src), with an optional credit for local art.
@@ -394,9 +605,16 @@ const SAVE_KEY = 'signcoach.position';
 // Mike's calls are started by server.py, which holds the Tavus key. Served by server.py itself, the API is
 // on the same site. Served as a static page (GitHub Pages), backend.json says where server.py is reachable.
 let API = '';
-const apiReady = location.hostname.endsWith('github.io')
-  ? fetch('backend.json', { cache: 'no-store' }).then((r) => r.json()).then((b) => { API = (b.api || '').replace(/\/$/, ''); }).catch(() => {})
-  : Promise.resolve();
+const STATIC = location.hostname.endsWith('github.io');
+// Read (or re-read) backend.json. Its address changes when the tunnel to server.py is reconnected.
+async function loadBackend() {
+  try {
+    const b = await (await fetch('backend.json', { cache: 'no-store' })).json();
+    const api = (b.api || '').replace(/\/$/, '');
+    if (api) API = api;
+  } catch {}
+}
+const apiReady = STATIC ? loadBackend() : Promise.resolve();
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -448,11 +666,74 @@ const Sound = (() => {
   };
 })();
 
+// ----------------------------------------------------------------- voice ---
+// Says each sign out loud with the browser's own speech (Web Speech API), in the nicest English voice it has.
+const Voice = (() => {
+  const synth = window.speechSynthesis;
+  const ok = Boolean(synth && window.SpeechSynthesisUtterance);
+  // Novelty and old robotic voices that some systems list alongside the good ones.
+  const ODD = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Hysterical|Jester|Junior|Kathy|Organ|Pipe Organ|Princess|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/i;
+  const LIKED = /\b(Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Joelle|Noelle|Aria|Jenny|Guy|Karen|Daniel|Serena|Moira|Tessa|Kate|Libby|Sonia)\b/;
+  let voice = null, current = null, timer = null, onState = () => {};
+  function score(v) {
+    const lang = (v.lang || '').replace('_', '-').toLowerCase();
+    if (!lang.startsWith('en')) return -1;
+    let s = lang === 'en-us' ? 30 : 15;
+    if (ODD.test(v.name)) s -= 60;
+    if (/premium/i.test(v.name)) s += 30;
+    else if (/enhanced|natural|neural/i.test(v.name)) s += 24;
+    if (/google us english/i.test(v.name)) s += 20;
+    if (LIKED.test(v.name)) s += 12;
+    if (v.default) s += 2;
+    return s;
+  }
+  function choose() {
+    let best = -1;
+    voice = null;
+    for (const v of synth.getVoices()) { const s = score(v); if (s > best) { best = s; voice = v; } }
+  }
+  if (ok) {
+    choose();
+    synth.addEventListener?.('voiceschanged', choose);
+    // Some browsers (iOS Safari) only speak once a tap has started speech: start a silent one on the first tap or key.
+    const unlock = () => {
+      removeEventListener('click', unlock, true); removeEventListener('keydown', unlock, true);
+      try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch {}
+    };
+    addEventListener('click', unlock, true); addEventListener('keydown', unlock, true);
+  }
+  function stop() {
+    clearTimeout(timer);
+    if (!ok) return;
+    current = null;
+    synth.cancel();
+    onState(false);
+  }
+  // delay: lets the page's own blip finish (and works around Chrome dropping a speak() right after cancel()).
+  function say(text, { delay = 220, soft = false } = {}) {
+    if (!ok || !text) return;
+    stop();
+    timer = setTimeout(() => {
+      if (!voice) choose();
+      const u = new SpeechSynthesisUtterance(text);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : 'en-US';
+      u.rate = 0.95; u.pitch = 1.05; u.volume = soft ? 0.75 : 1;
+      u.onstart = () => { if (current === u) onState(true); };
+      u.onend = u.onerror = () => { if (current === u) { current = null; onState(false); } };
+      current = u;          // also keeps the utterance alive, so Chrome fires onend
+      synth.resume();
+      synth.speak(u);
+    }, delay);
+  }
+  return { ok, say, stop, set onState(fn) { onState = fn; } };
+})();
+
 function syncSoundBtn() {
   $('soundBtn').setAttribute('aria-pressed', Sound.on);
-  $('soundBtn').title = Sound.on ? 'Sound effects on' : 'Sound effects off';
+  $('soundBtn').title = Sound.on ? 'Sound and voice on' : 'Sound and voice off';
 }
-$('soundBtn').onclick = () => { Sound.toggle(); syncSoundBtn(); };
+$('soundBtn').onclick = () => { Sound.toggle(); syncSoundBtn(); if (!Sound.on) Voice.stop(); };
 syncSoundBtn();
 
 // ------------------------------------------------------------- delight ---
@@ -506,8 +787,47 @@ let LESSONS = [];   // from lessons.json (shared with the server)
 let FLAT = [];      // every sign in course order: { li, si, lesson, sign }
 let pos = 0;        // index into FLAT
 
+// -------------------------------------------------------------- big word ---
+// The sign's word, large and soft behind its name. It slides further than the card does, for a little depth.
+function fitGhost() {
+  const ghost = $('ghost'), word = $('ghostWord');
+  if (!word.textContent) return;
+  // It fills the space above the GIF, behind the dots and the name, and tucks just under the GIF's top edge.
+  const bottom = $('signBody').offsetTop + $('demo').offsetTop + 18;
+  const H = Math.max(60, Math.min(bottom - 4, 300));
+  ghost.style.top = bottom - H / 2 + 'px';
+  // The biggest size that fits the card's width and that height, wrapping long phrases onto balanced lines.
+  let lo = 32, hi = 280;
+  for (let i = 0; i < 10; i++) {
+    const mid = (lo + hi) / 2;
+    word.style.fontSize = mid + 'px';
+    if (word.scrollWidth <= ghost.clientWidth && word.offsetHeight <= H) lo = mid; else hi = mid;
+  }
+  word.style.fontSize = Math.floor(lo) + 'px';
+}
+const slide = (how, far) => (how === 'next' ? far : how === 'prev' ? -far : 0) + 'px';
+function hideGhost(how) {
+  const g = $('ghost');
+  g.classList.remove('in');
+  g.style.setProperty('--gx', slide(how, -50));
+  g.classList.add('out');
+}
+function showGhost(text, how) {
+  const g = $('ghost');
+  $('ghostWord').textContent = text;
+  fitGhost();
+  g.classList.remove('out', 'in');
+  g.style.setProperty('--gx', slide(how, 70));
+  void g.offsetWidth;               // restart the entrance animation
+  g.classList.add('in');
+}
+new ResizeObserver(() => fitGhost()).observe($('signCard'));
+
+// What the voice says for a sign: its say line from lessons.json, or just its name.
+const sayFor = (sign) => sign.say || `${sign.name}!`;
+
 // ---------------------------------------------------------------- lesson ---
-function render() {
+function render(how) {
   const { li, si, lesson, sign } = FLAT[pos];
   $('signName').textContent = sign.name;
   $('signTip').textContent = sign.tip;
@@ -517,6 +837,7 @@ function render() {
   [...$('lessonMenu').children].forEach((b, i) => b.setAttribute('aria-current', i === li));
   $('prevBtn').disabled = pos === 0;
   $('nextBtn').disabled = pos === FLAT.length - 1;
+  showGhost(sign.name, how);
   showGif(sign);
   try { localStorage.setItem(SAVE_KEY, String(pos)); } catch {}
 }
@@ -558,8 +879,9 @@ function moveTo(next, how = next > pos ? 'next' : 'prev') {
   const body = $('signBody');
   body.classList.remove('enter');
   body.classList.add('swap', how === 'prev' ? 'back' : 'fwd');
+  hideGhost(how);
   setTimeout(() => {
-    render();
+    render(how);
     body.classList.remove('swap', 'fwd', 'back');
     void body.offsetWidth;            // restart the entrance animation
     body.classList.add('enter');
@@ -572,6 +894,9 @@ function moveTo(next, how = next > pos ? 'next' : 'prev') {
     Sound.play(how);
     if (how === 'next') burstFrom($('nextBtn'), { count: 10, spread: 70, rise: 70, size: 0.7 });
   }
+  // Say the new sign out loud, unless sound is off or Mike is in a live lesson (he does the talking then).
+  if (Sound.on && !call) Voice.say(sayFor(FLAT[pos].sign), { delay: finished ? 900 : 260 });
+  else Voice.stop();
   tellCoach();
 }
 
@@ -597,11 +922,15 @@ async function init() {
   $('lessonMenu').innerHTML = LESSONS.map((l, i) =>
     `<button role="menuitem" data-li="${i}"><span class="n">${i + 1}</span>${l.title}</button>`).join('');
   try { pos = Math.min(Math.max(parseInt(localStorage.getItem(SAVE_KEY), 10) || 0, 0), FLAT.length - 1); } catch {}
+  $('sayBtn').hidden = !Voice.ok;
   render();
 }
 
 $('prevBtn').onclick = () => moveTo(pos - 1);
 $('nextBtn').onclick = () => moveTo(pos + 1);
+// Replay works even with sound off or during a live lesson (softer then), since the learner asked for it.
+$('sayBtn').onclick = () => { if (FLAT.length) Voice.say(sayFor(FLAT[pos].sign), { delay: 60, soft: Boolean(call) }); };
+Voice.onState = (speaking) => $('sayBtn').classList.toggle('speaking', speaking);
 $('lessonBtn').onclick = (e) => { e.stopPropagation(); toggleMenu($('lessonMenu').hidden); };
 $('signBody').addEventListener('animationend', (e) => { if (e.target === $('signBody')) $('signBody').classList.remove('enter'); });
 $('lessonMenu').onclick = (e) => {
@@ -613,11 +942,57 @@ $('lessonMenu').onclick = (e) => {
 document.addEventListener('click', (e) => { if (!e.target.closest('.picker')) toggleMenu(false); });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') return toggleMenu(false);
-  if (!$('lessonMenu').hidden || !FLAT.length) return;
+  if ($('intro').open || !$('lessonMenu').hidden || !FLAT.length) return;
   if (e.key === 'ArrowRight') moveTo(pos + 1);
   if (e.key === 'ArrowLeft') moveTo(pos - 1);
 });
 init();
+
+// ----------------------------------------------------------------- intro ---
+// "Why ASL?": shown on the first visit, and any time from the top bar.
+const INTRO_KEY = 'signcoach.intro';
+function openIntro() {
+  const d = $('intro');
+  if (d.open) return;
+  d.classList.remove('closing');
+  document.body.classList.add('intro-open');
+  d.showModal();
+  d.scrollTop = 0;
+}
+function closeIntro(go) {
+  const d = $('intro');
+  if (!d.open || d.classList.contains('closing')) return;
+  const done = () => { d.classList.remove('closing'); d.close(); if (go) welcome(); };
+  if (calm.matches) return done();
+  d.classList.add('closing');
+  setTimeout(done, 200);
+}
+// After "Let's start signing": the sign card pops and says its sign.
+function welcome() {
+  if (!FLAT.length) return;
+  const body = $('signBody');
+  body.classList.remove('enter');
+  void body.offsetWidth;
+  body.classList.add('enter');
+  showGhost(FLAT[pos].sign.name);
+  burstFrom($('signName'), { count: 18, spread: 120, rise: 110, size: 0.8 });
+  Sound.play('pick');
+  if (Sound.on && !call) Voice.say(sayFor(FLAT[pos].sign), { delay: 420 });
+}
+$('intro').addEventListener('close', () => {
+  document.body.classList.remove('intro-open');
+  try { localStorage.setItem(INTRO_KEY, 'seen'); } catch {}
+});
+$('intro').addEventListener('cancel', (e) => { e.preventDefault(); closeIntro(false); });   // Escape
+$('intro').addEventListener('click', (e) => {                                              // the dimmed backdrop
+  if (e.target !== $('intro')) return;
+  const r = $('intro').getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeIntro(false);
+});
+$('introClose').onclick = () => closeIntro(false);
+$('introGo').onclick = () => closeIntro(true);
+$('whyBtn').onclick = () => { Sound.play('open'); openIntro(); };
+try { if (localStorage.getItem(INTRO_KEY) !== 'seen') openIntro(); } catch { openIntro(); }
 
 // ----------------------------------------------------------- live coach ---
 // A random id for this browser, so the server closes only this browser's previous call on a new start.
@@ -686,26 +1061,34 @@ function attach(el, track) {
   el.play().catch(() => {});
 }
 
+const UNAVAILABLE = "Mike isn't available right now. Please try again in a little while.";
+
 async function startLesson() {
   if (!FLAT.length) return;
   showError('');
   $('startBtn').disabled = true;
   $('startBtn').textContent = 'Starting…';
   Sound.play('start');
+  Voice.stop();                       // Mike does the talking from here
   try {
     const { li, si } = FLAT[pos];
     await apiReady;
-    const res = await fetch(`${API}/api/lesson`, {
+    if (STATIC && !API) await loadBackend();
+    const post = () => fetch(`${API}/api/lesson`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ lesson: li, sign: si, client: CLIENT_ID }),
-    }).catch(() => {
-      throw new Error("Mike isn't available right now. Please try again in a little while.");
-    });
+    }).catch(() => null);
+    let res = await post();
+    if (!res && STATIC) {
+      // Can't reach server.py: its tunnel may have a new address since this tab read backend.json. Look again, retry once.
+      const before = API;
+      await loadBackend();
+      if (API !== before) res = await post();
+    }
+    if (!res) throw new Error(UNAVAILABLE);
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || (res.status >= 500
-      ? "Mike isn't available right now. Please try again in a little while."
-      : 'Could not start the lesson.'));
+    if (!res.ok) throw new Error(data.error || (res.status >= 500 ? UNAVAILABLE : 'Could not start the lesson.'));
     conversationId = data.conversation_id;
     startedOn = pos;
 
