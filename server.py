@@ -409,6 +409,23 @@ class Handler(BaseHTTPRequestHandler):
             f = HERE / "public" / m.group(1)
             types = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif"}
             self._send(200, f.read_bytes(), types[f.suffix.lower()])
+        elif (m := re.fullmatch(r"/public/voice/([a-z0-9-]+\.m4a)", path)) and (HERE / "public" / "voice" / m.group(1)).is_file():
+            # Each sign's spoken clip (made by tools/make_voice.py). Safari asks for byte ranges of audio.
+            data = (HERE / "public" / "voice" / m.group(1)).read_bytes()
+            rng = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+            if rng and (rng.group(1) or rng.group(2)):
+                if rng.group(1):
+                    start = int(rng.group(1))
+                    end = min(int(rng.group(2) or len(data) - 1), len(data) - 1)
+                else:  # bytes=-N: the last N bytes
+                    start, end = max(len(data) - int(rng.group(2)), 0), len(data) - 1
+                if start > end:
+                    self._send(416, b"", "audio/mp4", {"Content-Range": f"bytes */{len(data)}"})
+                else:
+                    self._send(206, data[start:end + 1], "audio/mp4",
+                               {"Accept-Ranges": "bytes", "Content-Range": f"bytes {start}-{end}/{len(data)}"})
+            else:
+                self._send(200, data, "audio/mp4", {"Accept-Ranges": "bytes"})
         elif (m := re.fullmatch(r"/art/gifs/([a-z0-9-]+\.gif)", path)) and (HERE / "art" / "gifs" / m.group(1)).is_file():
             # Fingerspelling GIFs made from the drawings in art/source (see art/README.md).
             self._send(200, (HERE / "art" / "gifs" / m.group(1)).read_bytes(), "image/gif")

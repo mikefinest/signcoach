@@ -1,34 +1,34 @@
 {
-  "_about": "The SignCoach course. A sign's gif is a GIPHY id from the Sign with Robert channel (https://giphy.com/signwithrobert); src is a local GIF instead (the alphabet and numbers, made from drawings, see art/README.md), with credit and creditUrl shown on the demo. The tip is shown under the GIF and also tells the coach how the sign is made. say (optional) is what the page reads aloud when the sign appears; without it, the page says the name.",
+  "_about": "The SignCoach course. A sign's gif is a GIPHY id from the Sign with Robert channel (https://giphy.com/signwithrobert); src is a local GIF instead (the alphabet and numbers, made from drawings, see art/README.md), with credit and creditUrl shown on the demo. The tip is shown under the GIF and also tells the coach how the sign is made. say (optional) is what the page says aloud when the sign appears: tools/make_voice.py turns it into public/voice/<name>.m4a (re-run it after changing a say line); without a clip, the browser's own voice reads it, and without say, the name.",
   "lessons": [
     {
       "title": "Greetings",
       "signs": [
-        { "name": "Hello", "say": "Hello! A friendly way to greet someone.", "gif": "3o7TKNKOfKlIhbD3gY", "tip": "Flat hand at your temple, then move it outward like a friendly salute." },
+        { "name": "Hello", "say": "Hello! A friendly way to say hi.", "gif": "3o7TKNKOfKlIhbD3gY", "tip": "Flat hand at your temple, then move it outward like a friendly salute." },
         { "name": "Goodbye", "say": "Goodbye! For when it's time to go.", "gif": "3o7TKzb3i29i86BPJm", "tip": "Open hand facing out, then fold your fingers down and up a few times." },
-        { "name": "Good morning", "say": "Good morning! A cheerful hello to start the day.", "gif": "26FLchGgqamznV64E", "tip": "GOOD from your chin, then MORNING: one flat hand rises like the sun over your other arm." },
-        { "name": "How are you?", "say": "How are you? Ask how someone is doing.", "gif": "26FLgm33ve3iUexZC", "tip": "Bent hands back to back, roll them up and forward, then point to the person." },
-        { "name": "I'm fine", "say": "I'm fine! Let someone know you're doing well.", "gif": "l4Jzd71ci3msO66ac", "tip": "Spread your fingers and tap your thumb on your chest." }
+        { "name": "Good morning", "say": "Good morning! Say it when the day begins.", "gif": "26FLchGgqamznV64E", "tip": "GOOD from your chin, then MORNING: one flat hand rises like the sun over your other arm." },
+        { "name": "How are you?", "say": "How are you? Ask a friend how they feel.", "gif": "26FLgm33ve3iUexZC", "tip": "Bent hands back to back, roll them up and forward, then point to the person." },
+        { "name": "I'm fine", "say": "I'm fine! It means you feel okay.", "gif": "l4Jzd71ci3msO66ac", "tip": "Spread your fingers and tap your thumb on your chest." }
       ]
     },
     {
       "title": "Manners",
       "signs": [
-        { "name": "Please", "say": "Please! For asking nicely.", "gif": "l0MYEXSLkUipy1zVK", "tip": "Flat hand on your chest, rubbing in a slow circle." },
-        { "name": "Thank you", "say": "Thank you! Show someone you're grateful.", "gif": "l0MYrlUnFtq25TQR2", "tip": "Fingertips on your chin, then move your hand forward toward the person." },
-        { "name": "Sorry", "say": "Sorry! For when you want to apologize.", "gif": "3o7TKq0oNLk8ljH7vG", "tip": "Make a fist and rub it in a circle on your chest." },
-        { "name": "Excuse me", "say": "Excuse me! A polite way to get attention or get past.", "gif": "3o7TKU1FW62vZvPGbS", "tip": "Brush your fingertips along your other palm, out toward its fingers." },
-        { "name": "You're welcome", "say": "You're welcome! The kind reply to a thank you.", "gif": "3o7TKSRNcdPmcNmTGo", "tip": "Flat hand from your chin out toward the person, like thank you, with a smile." }
+        { "name": "Please", "say": "Please! The magic word for asking nicely.", "gif": "l0MYEXSLkUipy1zVK", "tip": "Flat hand on your chest, rubbing in a slow circle." },
+        { "name": "Thank you", "say": "Thank you! Say it when someone is kind to you.", "gif": "l0MYrlUnFtq25TQR2", "tip": "Fingertips on your chin, then move your hand forward toward the person." },
+        { "name": "Sorry", "say": "Sorry! For when you want to make things better.", "gif": "3o7TKq0oNLk8ljH7vG", "tip": "Make a fist and rub it in a circle on your chest." },
+        { "name": "Excuse me", "say": "Excuse me! A polite way to get by.", "gif": "3o7TKU1FW62vZvPGbS", "tip": "Brush your fingertips along your other palm, out toward its fingers." },
+        { "name": "You're welcome", "say": "You're welcome! What we say after thank you.", "gif": "3o7TKSRNcdPmcNmTGo", "tip": "Flat hand from your chin out toward the person, like thank you, with a smile." }
       ]
     },
     {
       "title": "Answers",
       "signs": [
-        { "name": "Yes", "say": "Yes! For agreeing.", "gif": "l4Jz0THKhQLo61NBK", "tip": "Make a fist and bob it up and down, like a nodding head." },
-        { "name": "No", "say": "No! For saying no, kindly and clearly.", "gif": "l4Jz4faxuS1FiSEV2", "tip": "Snap your index and middle fingers shut against your thumb." },
+        { "name": "Yes", "say": "Yes! For when you agree.", "gif": "l4Jz0THKhQLo61NBK", "tip": "Make a fist and bob it up and down, like a nodding head." },
+        { "name": "No", "say": "No! For when the answer is no.", "gif": "l4Jz4faxuS1FiSEV2", "tip": "Snap your index and middle fingers shut against your thumb." },
         { "name": "Maybe", "say": "Maybe! For when you're not sure yet.", "gif": "l4Jzdw22eZ8QEKCKQ", "tip": "Palms up, raise and lower your hands in turn, like a balance scale." },
-        { "name": "I understand", "say": "I understand! Let someone know you got it.", "gif": "l4Jz6lkydXsNEfuWk", "tip": "Fist beside your forehead, then flick your index finger up." },
-        { "name": "I don't know", "say": "I don't know! For when you don't have the answer.", "gif": "26FLfRk8VOFZOem9G", "tip": "Touch your fingertips to your forehead, then turn your hand away, palm out." }
+        { "name": "I understand", "say": "I understand! It means, I got it.", "gif": "l4Jz6lkydXsNEfuWk", "tip": "Fist beside your forehead, then flick your index finger up." },
+        { "name": "I don't know", "say": "I don't know! And that's okay.", "gif": "26FLfRk8VOFZOem9G", "tip": "Touch your fingertips to your forehead, then turn your hand away, palm out." }
       ]
     },
     {
@@ -37,56 +37,56 @@
         { "name": "What?", "say": "What? Ask about a thing.", "gif": "3o7TKN1heXwjTfwz6M", "tip": "Palms up, shake your hands slightly, with your eyebrows down." },
         { "name": "Who?", "say": "Who? Ask about a person.", "gif": "3o7TKNmitPvTnu2jao", "tip": "Index finger at your lips, wiggle it slightly, with your eyebrows down." },
         { "name": "Where?", "say": "Where? Ask about a place.", "gif": "26hisHLOWrfUaey8o", "tip": "Point your index finger up and wag it side to side, eyebrows down." },
-        { "name": "What's your name?", "say": "What's your name? Perfect for meeting someone new.", "gif": "3o7TKDJBonanzESryE", "tip": "YOUR (palm toward them), NAME (tap two fingers on two fingers), then WHAT." },
-        { "name": "Are you okay?", "say": "Are you okay? Check in on someone.", "gif": "26FL6SiwlHGO6zyms", "tip": "Fingerspell O-K toward the person, with your eyebrows raised." }
+        { "name": "What's your name?", "say": "What's your name? Great for making new friends.", "gif": "3o7TKDJBonanzESryE", "tip": "YOUR (palm toward them), NAME (tap two fingers on two fingers), then WHAT." },
+        { "name": "Are you okay?", "say": "Are you okay? A caring way to check on someone.", "gif": "26FL6SiwlHGO6zyms", "tip": "Fingerspell O-K toward the person, with your eyebrows raised." }
       ]
     },
     {
       "title": "Everyday needs",
       "signs": [
-        { "name": "Hungry", "say": "Hungry! For when you'd like something to eat.", "gif": "l3vR0xkdFEz4tnfTq", "tip": "C-shaped hand at the top of your chest, then slide it down toward your stomach." },
-        { "name": "Eat", "say": "Eat! For food and meals.", "gif": "l4Jzfu8o5qMf07hV6", "tip": "Bunch your fingertips together and tap them to your lips." },
-        { "name": "Drink", "say": "Drink! For anything you drink.", "gif": "l4JyRPtPMj6CksKf6", "tip": "Curve your hand like you're holding a cup and tip it toward your mouth." },
-        { "name": "Water", "say": "Water! Ask for a glass of water.", "gif": "26DOtNnaZuvgS5wTS", "tip": "Tap a W (three fingers up) on your chin twice." },
-        { "name": "Bathroom", "say": "Bathroom! Ask where the restroom is.", "gif": "26DONjlzKa7fM9HUI", "tip": "Tuck your thumb between your first two fingers (a T) and shake it side to side." }
+        { "name": "Hungry", "say": "Hungry! For when your tummy wants food.", "gif": "l3vR0xkdFEz4tnfTq", "tip": "C-shaped hand at the top of your chest, then slide it down toward your stomach." },
+        { "name": "Eat", "say": "Eat! For yummy food and meals.", "gif": "l4Jzfu8o5qMf07hV6", "tip": "Bunch your fingertips together and tap them to your lips." },
+        { "name": "Drink", "say": "Drink! For a sip of something.", "gif": "l4JyRPtPMj6CksKf6", "tip": "Curve your hand like you're holding a cup and tip it toward your mouth." },
+        { "name": "Water", "say": "Water! Ask for a cool glass of water.", "gif": "26DOtNnaZuvgS5wTS", "tip": "Tap a W (three fingers up) on your chin twice." },
+        { "name": "Bathroom", "say": "Bathroom! Ask where the bathroom is.", "gif": "26DONjlzKa7fM9HUI", "tip": "Tuck your thumb between your first two fingers (a T) and shake it side to side." }
       ]
     },
     {
       "title": "Helpful phrases",
       "signs": [
-        { "name": "Help", "say": "Help! Ask for help, or offer it.", "gif": "l0MYQo0iDSTlnRifK", "tip": "Thumbs-up fist resting on your flat palm, then lift both hands together." },
-        { "name": "Please repeat", "say": "Please repeat! Ask someone to sign it again.", "gif": "l4JyS41E9OFXw7ixi", "tip": "PLEASE, then AGAIN: a bent hand arcs over and lands in your other palm." },
-        { "name": "Slow", "say": "Slow! Ask someone to sign more slowly.", "gif": "3oz8xDkbupIFAG2AWk", "tip": "Slide one hand slowly up the back of your other hand, toward the wrist." },
-        { "name": "Wait", "say": "Wait! Ask someone to hold on a moment.", "gif": "l0MYSzYfva1UzKyD6", "tip": "Hold your hands up, palms up, and wiggle your fingers." },
-        { "name": "Stop", "say": "Stop! For stopping right away.", "gif": "3oz8xvTLySRClnMMko", "tip": "Chop the edge of one flat hand down onto your other palm." }
+        { "name": "Help", "say": "Help! Ask for help, or offer some.", "gif": "l0MYQo0iDSTlnRifK", "tip": "Thumbs-up fist resting on your flat palm, then lift both hands together." },
+        { "name": "Please repeat", "say": "Please repeat! Ask to see it one more time.", "gif": "l4JyS41E9OFXw7ixi", "tip": "PLEASE, then AGAIN: a bent hand arcs over and lands in your other palm." },
+        { "name": "Slow", "say": "Slow! Ask someone to go a little slower.", "gif": "3oz8xDkbupIFAG2AWk", "tip": "Slide one hand slowly up the back of your other hand, toward the wrist." },
+        { "name": "Wait", "say": "Wait! Ask someone to wait a moment.", "gif": "l0MYSzYfva1UzKyD6", "tip": "Hold your hands up, palms up, and wiggle your fingers." },
+        { "name": "Stop", "say": "Stop! For when something should stop.", "gif": "3oz8xvTLySRClnMMko", "tip": "Chop the edge of one flat hand down onto your other palm." }
       ]
     },
     {
       "title": "Feelings",
       "signs": [
-        { "name": "Happy", "say": "Happy! Share that you're feeling good.", "gif": "3o7TKFpahYpUp4g0N2", "tip": "Flat hands brush up your chest a few times, with a smile." },
-        { "name": "Sad", "say": "Sad! Share that you're feeling down.", "gif": "3o7TKVhsMTczdAzMB2", "tip": "Open hands in front of your face, slide them down, with a sad face." },
+        { "name": "Happy", "say": "Happy! Show that you feel great.", "gif": "3o7TKFpahYpUp4g0N2", "tip": "Flat hands brush up your chest a few times, with a smile." },
+        { "name": "Sad", "say": "Sad! Show that you feel down.", "gif": "3o7TKVhsMTczdAzMB2", "tip": "Open hands in front of your face, slide them down, with a sad face." },
         { "name": "Love", "say": "Love! For the people and things you love.", "gif": "l4Jz6dIf7UUy4YwXm", "tip": "Cross your fists over your chest, like a hug." },
-        { "name": "Like", "say": "Like! For things you enjoy.", "gif": "l4JyK1dzgcrAKfjRS", "tip": "Thumb and middle finger on your chest, pull out and pinch them together." },
+        { "name": "Like", "say": "Like! For the things you enjoy.", "gif": "l4JyK1dzgcrAKfjRS", "tip": "Thumb and middle finger on your chest, pull out and pinch them together." },
         { "name": "Bad", "say": "Bad! For when something isn't good.", "gif": "l0MYL34CVEqLK27yU", "tip": "Fingertips on your chin, then flip your hand down, palm down." }
       ]
     },
     {
       "title": "Family & friends",
       "signs": [
-        { "name": "Friend", "say": "Friend! For the people close to you.", "gif": "3o7TKxJ9b7iHDWj0pa", "tip": "Hook your index fingers together, then flip and hook them the other way." },
-        { "name": "Family", "say": "Family! Talk about your loved ones.", "gif": "3o7TKoGpYpK5Gct9gA", "tip": "Two F hands, palms out, circle outward until your pinkies meet." },
-        { "name": "Mother", "say": "Mother! Talk about your mom.", "gif": "3o7TKOMlsNLawB8B9K", "tip": "Spread your fingers and tap your thumb on your chin." },
-        { "name": "Father", "say": "Father! Talk about your dad.", "gif": "l0MYQcLKwtl5v6H1S", "tip": "Spread your fingers and tap your thumb on your forehead." }
+        { "name": "Friend", "say": "Friend! Someone you love to play with.", "gif": "3o7TKxJ9b7iHDWj0pa", "tip": "Hook your index fingers together, then flip and hook them the other way." },
+        { "name": "Family", "say": "Family! The people who love you.", "gif": "3o7TKoGpYpK5Gct9gA", "tip": "Two F hands, palms out, circle outward until your pinkies meet." },
+        { "name": "Mother", "say": "Mother! Another word for mom.", "gif": "3o7TKOMlsNLawB8B9K", "tip": "Spread your fingers and tap your thumb on your chin." },
+        { "name": "Father", "say": "Father! Another word for dad.", "gif": "l0MYQcLKwtl5v6H1S", "tip": "Spread your fingers and tap your thumb on your forehead." }
       ]
     },
     {
       "title": "About you",
       "signs": [
         { "name": "Me", "say": "Me! Point to yourself.", "gif": "3o7TKOJzz2qzavOyiY", "tip": "Point to your own chest with your index finger." },
-        { "name": "You", "say": "You! Point to the person you're talking with.", "gif": "3o7TKLtUpzkQD045Vu", "tip": "Point your index finger at the person." },
-        { "name": "Deaf", "say": "Deaf! For Deaf people and Deaf culture.", "gif": "3o7TKW5GfTabRXKRMI", "tip": "Touch your index finger near your ear, then near your mouth." },
-        { "name": "Sign language", "say": "Sign language! The language you're learning right now.", "gif": "l0MYEWlqJso5SLvKo", "tip": "Index fingers circle around each other in front of you, like pedaling." }
+        { "name": "You", "say": "You! Point to your friend.", "gif": "3o7TKLtUpzkQD045Vu", "tip": "Point your index finger at the person." },
+        { "name": "Deaf", "say": "Deaf! Many Deaf people use sign language, just like this.", "gif": "3o7TKW5GfTabRXKRMI", "tip": "Touch your index finger near your ear, then near your mouth." },
+        { "name": "Sign language", "say": "Sign language! Talking with your hands, like you are now.", "gif": "l0MYEWlqJso5SLvKo", "tip": "Index fingers circle around each other in front of you, like pedaling." }
       ]
     },
     {

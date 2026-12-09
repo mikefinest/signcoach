@@ -532,7 +532,7 @@
       <div class="dots" id="dots" aria-hidden="true"></div>
       <div class="name-row" id="nameRow">
         <h1 id="signName" aria-live="polite">&nbsp;</h1>
-        <button class="say-btn" id="sayBtn" aria-label="Hear this sign's name" title="Hear it" hidden>
+        <button class="say-btn" id="sayBtn" aria-label="Hear this sign's name" title="Hear it">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
         </button>
       </div>
@@ -667,14 +667,25 @@ const Sound = (() => {
 })();
 
 // ----------------------------------------------------------------- voice ---
-// Says each sign out loud with the browser's own speech (Web Speech API), in the nicest English voice it has.
+// Says each sign out loud. It plays a pre-made clip in a warm, natural voice (public/voice/<sign>.m4a, made by
+// tools/make_voice.py from the say lines in lessons.json), so every phone and computer hears the same friendly voice.
+// The browser's own speech is only a fallback, for a sign without a clip.
+const sayFor = (sign) => sign.say || `${sign.name}!`;
+// "What's your name?" -> public/voice/whats-your-name.m4a (the same names make_voice.py writes).
+const clipFor = (sign) => 'public/voice/' +
+  sign.name.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.m4a';
+
 const Voice = (() => {
   const synth = window.speechSynthesis;
-  const ok = Boolean(synth && window.SpeechSynthesisUtterance);
-  // Novelty and old robotic voices that some systems list alongside the good ones.
+  const canSpeak = Boolean(synth && window.SpeechSynthesisUtterance);
+  const clip = new Audio();
+  clip.preload = 'auto';
+  // 20 ms of silence: played on the first tap so iPhones let this player start clips by itself afterwards.
+  const SILENCE = 'data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+  // Novelty and old robotic voices that some systems list alongside the good ones (for the fallback).
   const ODD = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Hysterical|Jester|Junior|Kathy|Organ|Pipe Organ|Princess|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/i;
   const LIKED = /\b(Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Joelle|Noelle|Aria|Jenny|Guy|Karen|Daniel|Serena|Moira|Tessa|Kate|Libby|Sonia)\b/;
-  let voice = null, current = null, timer = null, onState = () => {};
+  let voice = null, current = null, timer = null, turn = 0, clipsWork = false, onState = () => {};
   function score(v) {
     const lang = (v.lang || '').replace('_', '-').toLowerCase();
     if (!lang.startsWith('en')) return -1;
@@ -692,41 +703,65 @@ const Voice = (() => {
     voice = null;
     for (const v of synth.getVoices()) { const s = score(v); if (s > best) { best = s; voice = v; } }
   }
-  if (ok) {
+  if (canSpeak) {
     choose();
     synth.addEventListener?.('voiceschanged', choose);
-    // Some browsers (iOS Safari) only speak once a tap has started speech: start a silent one on the first tap or key.
-    const unlock = () => {
-      removeEventListener('click', unlock, true); removeEventListener('keydown', unlock, true);
-      try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch {}
-    };
-    addEventListener('click', unlock, true); addEventListener('keydown', unlock, true);
   }
+  // Some browsers (iOS Safari) only play sound once a tap has started it: on the first tap or key, start the clip
+  // player (silently) and a silent word, so later clips and the fallback can play by themselves.
+  const unlock = () => {
+    removeEventListener('click', unlock, true); removeEventListener('keydown', unlock, true);
+    if (!clip.src) { clip.src = SILENCE; clip.play().catch(() => {}); }
+    if (canSpeak) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch {}
+  };
+  addEventListener('click', unlock, true); addEventListener('keydown', unlock, true);
+
   function stop() {
     clearTimeout(timer);
-    if (!ok) return;
+    turn++;                               // anything still loading or ending belongs to an old sign now
+    clip.pause();
     current = null;
-    synth.cancel();
+    if (canSpeak) synth.cancel();
     onState(false);
   }
-  // delay: lets the page's own blip finish (and works around Chrome dropping a speak() right after cancel()).
-  function say(text, { delay = 220, soft = false } = {}) {
-    if (!ok || !text) return;
-    stop();
-    timer = setTimeout(() => {
-      if (!voice) choose();
-      const u = new SpeechSynthesisUtterance(text);
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : 'en-US';
-      u.rate = 0.95; u.pitch = 1.05; u.volume = soft ? 0.75 : 1;
-      u.onstart = () => { if (current === u) onState(true); };
-      u.onend = u.onerror = () => { if (current === u) { current = null; onState(false); } };
-      current = u;          // also keeps the utterance alive, so Chrome fires onend
-      synth.resume();
-      synth.speak(u);
-    }, delay);
+  // The fallback: the browser's own voice, for a sign whose clip is missing or won't play.
+  function speak(text, soft, mine) {
+    if (!canSpeak || mine !== turn) return;
+    if (!voice) choose();
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.lang = voice ? voice.lang : 'en-US';
+    u.rate = 0.95; u.pitch = 1.05; u.volume = soft ? 0.6 : 0.9;
+    u.onstart = () => { if (mine === turn) onState(true); };
+    u.onend = u.onerror = () => { if (mine === turn) onState(false); };
+    current = u;            // keeps the utterance alive, so Chrome fires onend
+    synth.resume();
+    // Chrome can drop a speak() that comes right after cancel(), so give it a moment.
+    setTimeout(() => { if (mine === turn) synth.speak(u); }, 60);
   }
-  return { ok, say, stop, set onState(fn) { onState = fn; } };
+  // delay: lets the page's own soft blip finish first. 0 plays right away (the replay button).
+  // soft: quieter, for a replay during a live lesson.
+  function say(sign, { delay = 220, soft = false } = {}) {
+    if (!sign) return;
+    stop();
+    const mine = turn;
+    const go = () => {
+      if (mine !== turn) return;
+      let fellBack = false;
+      const fallback = () => { if (!fellBack && mine === turn) { fellBack = true; speak(sayFor(sign), soft, mine); } };
+      clip.onplaying = () => { if (mine === turn) { clipsWork = true; onState(true); } };
+      clip.onended = () => { if (mine === turn) onState(false); };
+      clip.onerror = fallback;
+      clip.volume = soft ? 0.5 : 0.9;
+      clip.src = clipFor(sign);
+      // AbortError only means a newer sign took over; anything else (no clip, can't decode) uses the fallback.
+      clip.play().catch((e) => { if (e.name !== 'AbortError') fallback(); });
+    };
+    if (delay) timer = setTimeout(go, delay); else go();
+  }
+  // Fetch the neighbouring signs' clips ahead of time (once clips are known to work here), so they start right away.
+  function warm(sign) { if (sign && clipsWork) fetch(clipFor(sign)).catch(() => {}); }
+  return { say, stop, warm, set onState(fn) { onState = fn; } };
 })();
 
 function syncSoundBtn() {
@@ -823,9 +858,6 @@ function showGhost(text, how) {
 }
 new ResizeObserver(() => fitGhost()).observe($('signCard'));
 
-// What the voice says for a sign: its say line from lessons.json, or just its name.
-const sayFor = (sign) => sign.say || `${sign.name}!`;
-
 // ---------------------------------------------------------------- lesson ---
 function render(how) {
   const { li, si, lesson, sign } = FLAT[pos];
@@ -867,8 +899,8 @@ function showGif(sign) {
     demo.classList.add('failed');
   };
   img.src = url;
-  // Warm up the neighbours so Next/Previous feel instant.
-  [FLAT[pos + 1], FLAT[pos - 1]].forEach((n) => { if (n) new Image().src = signUrl(n.sign); });
+  // Warm up the neighbours (GIFs and voice clips) so Next/Previous feel instant.
+  [FLAT[pos + 1], FLAT[pos - 1]].forEach((n) => { if (n) { new Image().src = signUrl(n.sign); Voice.warm(n.sign); } });
 }
 
 // how: 'next' | 'prev' | 'pick' (lesson menu), for the sound and the slide direction.
@@ -895,7 +927,7 @@ function moveTo(next, how = next > pos ? 'next' : 'prev') {
     if (how === 'next') burstFrom($('nextBtn'), { count: 10, spread: 70, rise: 70, size: 0.7 });
   }
   // Say the new sign out loud, unless sound is off or Mike is in a live lesson (he does the talking then).
-  if (Sound.on && !call) Voice.say(sayFor(FLAT[pos].sign), { delay: finished ? 900 : 260 });
+  if (Sound.on && !call) Voice.say(FLAT[pos].sign, { delay: finished ? 900 : 260 });
   else Voice.stop();
   tellCoach();
 }
@@ -922,14 +954,13 @@ async function init() {
   $('lessonMenu').innerHTML = LESSONS.map((l, i) =>
     `<button role="menuitem" data-li="${i}"><span class="n">${i + 1}</span>${l.title}</button>`).join('');
   try { pos = Math.min(Math.max(parseInt(localStorage.getItem(SAVE_KEY), 10) || 0, 0), FLAT.length - 1); } catch {}
-  $('sayBtn').hidden = !Voice.ok;
   render();
 }
 
 $('prevBtn').onclick = () => moveTo(pos - 1);
 $('nextBtn').onclick = () => moveTo(pos + 1);
 // Replay works even with sound off or during a live lesson (softer then), since the learner asked for it.
-$('sayBtn').onclick = () => { if (FLAT.length) Voice.say(sayFor(FLAT[pos].sign), { delay: 60, soft: Boolean(call) }); };
+$('sayBtn').onclick = () => { if (FLAT.length) Voice.say(FLAT[pos].sign, { delay: 0, soft: Boolean(call) }); };
 Voice.onState = (speaking) => $('sayBtn').classList.toggle('speaking', speaking);
 $('lessonBtn').onclick = (e) => { e.stopPropagation(); toggleMenu($('lessonMenu').hidden); };
 $('signBody').addEventListener('animationend', (e) => { if (e.target === $('signBody')) $('signBody').classList.remove('enter'); });
@@ -977,7 +1008,7 @@ function welcome() {
   showGhost(FLAT[pos].sign.name);
   burstFrom($('signName'), { count: 18, spread: 120, rise: 110, size: 0.8 });
   Sound.play('pick');
-  if (Sound.on && !call) Voice.say(sayFor(FLAT[pos].sign), { delay: 420 });
+  if (Sound.on && !call) Voice.say(FLAT[pos].sign, { delay: 420 });
 }
 $('intro').addEventListener('close', () => {
   document.body.classList.remove('intro-open');

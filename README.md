@@ -33,6 +33,9 @@ for sources, licenses and how to rebuild them.
 
 After editing `lessons.json`, restart the server. The next lesson you start updates the coach.
 
+Each sign's spoken line (`say` in `lessons.json`) plays from a pre-made clip in `public/voice/`.
+After changing a `say` line, remake its clip with `tools/make_voice.py` (setup is in that file).
+
 ## Putting it online
 
 Live at https://mikefinest.github.io/signcoach/ (the page on GitHub Pages; Mike's calls go through this Mac).
